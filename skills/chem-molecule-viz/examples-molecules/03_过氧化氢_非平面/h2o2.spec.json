@@ -1,0 +1,165 @@
+{
+  "title": "过氧化氢 · 非平面",
+  "subtitle": "H-O-O 94.8° · H-O-O-H 二面角 111.5°",
+  "units": "angstrom",
+  "palette": {
+    "name": "氧红 + 青珠白",
+    "oxygen": "#E8453C",
+    "hydrogen": "#BFE3F0",
+    "bond": "#9FB6C8",
+    "hbond": "#5FA3CE",
+    "background_top": "#F2F7FA",
+    "background_bottom": "#DCE9F1"
+  },
+  "ground": false,
+  "bounds": {
+    "min": [
+      -0.31,
+      -1.0993398287359464,
+      -0.5542593796768376
+    ],
+    "max": [
+      1.26,
+      0.31,
+      1.1665980734720192
+    ],
+    "center": [
+      0.475,
+      -0.39466991436797316,
+      0.3061693468975908
+    ],
+    "radius": 1.1677981741327697
+  },
+  "molecules": [
+    {
+      "index": 0,
+      "name": "hydrogen_peroxide",
+      "meta": {
+        "formula": "H₂O₂",
+        "description": "过氧化氢 · 非平面"
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.95,
+            0.0,
+            0.0
+          ],
+          "world": [
+            0.95,
+            0.0,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.08116750803234586,
+            0.0,
+            0.9665980734720192
+          ],
+          "world": [
+            -0.08116750803234586,
+            0.0,
+            0.9665980734720192
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 3,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            1.031167508032346,
+            -0.8993398287359464,
+            -0.3542593796768375
+          ],
+          "world": [
+            1.031167508032346,
+            -0.8993398287359464,
+            -0.3542593796768375
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "O",
+          "length": 0.95,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.97,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 2,
+          "from": 1,
+          "to": 3,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.9700000000000001,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    }
+  ],
+  "hbonds": [],
+  "hbond_style": "solid"
+}

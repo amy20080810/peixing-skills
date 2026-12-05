@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FDE 行业自动化学习系统 · 深度实操版 v2.0（多平台 + FAQ + 验证检查点）</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#eef1f5;color:#1d2129;line-height:1.6;padding:16px;}
+.wrap{max-width:1000px;margin:0 auto;}
+.bg{background:#fff;border-radius:12px;box-shadow:0 3px 14px rgba(0,0,0,.07);margin-bottom:16px;overflow:hidden;}
+.bh{background:linear-gradient(135deg,#1f2a44,#2f3e63);color:#fff;padding:16px 20px;}
+.bh h1{font-size:19px;}.bh p{font-size:12px;opacity:.85;margin-top:4px;}
+.bb{padding:14px 20px 20px;}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
+.nav button{flex:1;min-width:80px;border:0;background:#eef0f3;color:#344056;padding:9px 6px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600;}
+.nav button.on{background:#c0392b;color:#fff;}
+.sec{display:none;}.sec.on{display:block;}
+h2{font-size:15px;color:#c0392b;margin:14px 0 8px;border-left:4px solid #c0392b;padding-left:9px;}
+.tip{font-size:12px;color:#8a94a6;margin-bottom:8px;}
+.flt{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;}
+.flt button{border:1px solid #d6dbe2;background:#fff;color:#344056;padding:5px 10px;border-radius:14px;font-size:12px;cursor:pointer;}
+.flt button.on{background:#1f2a44;color:#fff;border-color:#1f2a44;}
+.card{background:#fafbfc;border:1px solid #eef0f3;border-radius:10px;padding:12px 14px;margin:9px 0;}
+.card .cat{display:inline-block;font-size:11px;background:#1f2a44;color:#fff;padding:2px 9px;border-radius:11px;margin-bottom:5px;}
+.card .q{font-weight:700;font-size:13.5px;color:#1d2129;}
+.card .a{font-size:12.5px;color:#344056;margin-top:4px;}
+.card .do{font-size:12.5px;color:#1e8e4e;margin-top:6px;background:#eafaf0;border-left:3px solid #1e8e4e;padding:6px 9px;border-radius:6px;}
+.card .do b{color:#1e8e4e;}
+.card .check{font-size:12px;color:#344056;margin-top:5px;background:#f0f7ff;border-left:3px solid #2e86de;padding:6px 9px;border-radius:6px;}
+.card .err{font-size:12px;color:#344056;margin-top:5px;background:#fff5f5;border-left:3px solid #c0392b;padding:6px 9px;border-radius:6px;display:none;}
+.card .err b{color:#c0392b;}
+.card .tool{font-size:11.5px;color:#8a94a6;margin-top:4px;}
+.card .toggle{font-size:11.5px;color:#2e86de;cursor:pointer;margin-top:5px;display:inline-block;}
+.exam-q{background:#fafbfc;border:1px solid #eef0f3;border-radius:10px;padding:12px 14px;margin:10px 0;}
+.exam-q .qt{font-size:13.5px;font-weight:600;margin-bottom:7px;}
+.exam-q label{display:block;font-size:12.5px;padding:6px 9px;border:1px solid #e6e9ee;border-radius:7px;margin:5px 0;cursor:pointer;}
+.exam-q label.ok{background:#e8f7ee;border-color:#1e8e4e;color:#1e8e4e;}
+.exam-q label.no{background:#fdecea;border-color:#c0392b;color:#c0392b;}
+.exam-q .exp{font-size:12px;color:#344056;margin-top:6px;display:none;background:#f6f8fa;padding:7px 10px;border-radius:6px;}
+.btn{background:#c0392b;color:#fff;border:0;padding:9px 18px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600;}
+.btn2{background:#1f2a44;color:#fff;border:0;padding:8px 14px;border-radius:8px;font-size:12px;cursor:pointer;}
+.btn3{background:#fff;color:#1f2a44;border:1px solid #d6dbe2;padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer;}
+.btn3.on{background:#1f2a44;color:#fff;border-color:#1f2a44;}
+.score{font-size:15px;font-weight:800;color:#c0392b;margin:8px 0;}
+.hist{font-size:12px;color:#8a94a6;margin-top:6px;}
+.plan-day{background:#fafbfc;border:1px solid #eef0f3;border-radius:10px;padding:11px 14px;margin:9px 0;}
+.plan-day.today{border:2px solid #c0392b;box-shadow:0 0 0 3px #fdecea;}
+.plan-day .dh{font-weight:700;font-size:13.5px;color:#1f2a44;}
+.plan-day .kd{font-size:12.5px;color:#344056;margin-top:4px;}
+.plan-day .ad{font-size:12.5px;color:#1e8e4e;margin-top:4px;}
+.plan-day .ck{font-size:12px;color:#2e86de;margin-top:4px;background:#f0f7ff;padding:5px 8px;border-radius:6px;}
+.plan-day .cb{margin-top:7px;font-size:12.5px;}
+.plan-day input{transform:scale(1.2);margin-right:6px;}
+.prog{height:14px;background:#eef0f3;border-radius:8px;overflow:hidden;margin:8px 0;}
+.prog .pf{height:100%;background:linear-gradient(90deg,#c0392b,#e67e22);width:0;}
+.bar{display:flex;align-items:center;font-size:12px;margin:5px 0;}
+.bar .lab{width:120px;color:#344056;}
+.bar .track{flex:1;background:#eef0f3;border-radius:6px;height:20px;position:relative;overflow:hidden;}
+.bar .fill{position:absolute;top:0;height:100%;background:#c0392b;border-radius:6px;}
+.sand{background:#fafbfc;border:1px solid #eef0f3;border-radius:10px;padding:12px 14px;margin:9px 0;}
+.sand .sn{display:inline-block;background:#c0392b;color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700;margin-right:6px;}
+.sand .st{font-size:13px;color:#344056;margin-top:5px;}
+.sand .sx{font-size:12px;color:#1e8e4e;margin-top:4px;}
+.sand .err{font-size:12px;color:#c0392b;margin-top:4px;background:#fff5f5;padding:5px 8px;border-radius:6px;}
+.board{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0;}
+.board th,.board td{border:1px solid #e6e9ee;padding:5px 6px;text-align:center;}
+.board th{background:#f6f8fa;}
+.cell{cursor:pointer;border-radius:5px;font-weight:700;}
+.s0{background:#f0f2f5;color:#8a94a6;}.s1{background:#fdf3e0;color:#b9770e;}.s2{background:#e8f7ee;color:#1e8e4e;}
+pre{background:#1f2a44;color:#e6ecf5;padding:10px 12px;border-radius:8px;font-size:11px;overflow:auto;white-space:pre-wrap;line-height:1.5;}
+.down{display:inline-block;margin:8px 0;background:#1e8e4e;color:#fff;padding:8px 14px;border-radius:8px;font-size:12.5px;text-decoration:none;cursor:pointer;}
+.faq-q{font-weight:700;font-size:13px;color:#1f2a44;margin-top:12px;cursor:pointer;}
+.faq-a{font-size:12.5px;color:#344056;margin-top:4px;display:none;background:#fafbfc;padding:8px 10px;border-radius:6px;border:1px solid #eef0f3;}
+.start-card{background:#f6f8fa;border:1px solid #e6e9ee;border-radius:10px;padding:12px 14px;margin:9px 0;cursor:pointer;}
+.start-card.on{background:#fdecea;border-color:#c0392b;}
+.start-card .t{font-weight:700;font-size:13.5px;color:#1f2a44;}
+.start-card .d{font-size:12px;color:#344056;margin-top:4px;}
+.stage-box{background:#fff;border:1px solid #e6e9ee;border-radius:10px;padding:12px 14px;margin:10px 0;}
+.stage-box .title{font-weight:700;font-size:14px;color:#c0392b;margin-bottom:6px;}
+.stage-box ul{font-size:12.5px;color:#344056;margin-left:18px;}
+.stage-box li{margin:4px 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="bg">
+    <div class="bh"><h1>FDE 行业自动化学习系统 · 深度实操版 v2.0</h1>
+    <p>28 张知识卡（每张含验证检查点+报错对照）｜随机考试｜Coze/Dify/飞书多平台六步沙盘｜7天计划｜FAQ避坑｜全部本地自动保存</p></div>
+    <div class="bb">
+      <div class="nav">
+        <button data-t="start" class="on">🚀 启动指南</button>
+        <button data-t="kb">📚 知识库</button>
+        <button data-t="sand">🛠 实操沙盘</button>
+        <button data-t="exam">📝 考试</button>
+        <button data-t="plan">✅ 计划表</button>
+        <button data-t="faq">⚠️ FAQ/避坑</button>
+      </div>
+
+      <!-- 启动指南 -->
+      <div class="sec on" id="start">
+        <h2>你现在在哪一步？点一下，系统告诉你今天只做一件事</h2>
+        <div class="tip">不要贪多。FDE 学习最忌讳「看完所有卡再动手」。选对你当前阶段，今天只完成一个动作。</div>
+        <div id="startCards"></div>
+        <div class="stage-box" id="startDetail" style="display:none">
+          <div class="title" id="sdTitle"></div>
+          <div id="sdBody"></div>
+        </div>
+      </div>
+
+      <!-- 知识库 -->
+      <div class="sec" id="kb">
+        <h2>知识库（每张卡：概念 + 实操 + 验证检查点 + 报错对照）</h2>
+        <div class="tip">点分类筛选。每条「实操」都是今天能做的动作；「验证」是判断你做没做对的标准；点「看报错对照」可展开常见问题。</div>
+        <div class="flt" id="kf"></div>
+        <div id="klist"></div>
+      </div>
+
+      <!-- 实操沙盘 -->
+      <div class="sec" id="sand">
+        <h2>实操沙盘 · 给一家宠物店装上 AI 员工</h2>
+        <div class="tip">先选平台，再看对应步骤。不同平台按钮位置不同，但六阶段逻辑不变。</div>
+        <div style="margin:8px 0;">
+          <span style="font-size:12.5px;color:#344056;margin-right:8px;">选择平台：</span>
+          <span id="platSel"></span>
+        </div>
+        <a class="down" id="csvBtn">⬇ 下载宠物店知识库 CSV（导入 Coze/Dify/飞书）</a>
+        <div id="sandlist"></div>
+        <h2>交付看板（点格子：待开始→进行中→已完成）</h2>
+        <table class="board" id="board">
+          <tr><th>客户</th><th>①知识库</th><th>②调研</th><th>③架构</th><th>④5Skill</th><th>⑤部署</th><th>⑥验收月托</th></tr>
+          <tr><td>演示宠物店</td><td class="cell s0" data-k="d-1"></td><td class="cell s0" data-k="d-2"></td><td class="cell s0" data-k="d-3"></td><td class="cell s0" data-k="d-4"></td><td class="cell s0" data-k="d-5"></td><td class="cell s0" data-k="d-6"></td></tr>
+        </table>
+        <h2>知识库模板预览（前 6 行）</h2>
+        <pre>类别,场景/问题,标准内容,适用入口,更新频率
+价目,洗护套餐怎么收费,小型犬39/中型59/大型89元,客服Bot,月更
+会员,会员权益,银卡充1000享9折/金卡3000享85折,客服Bot,季更
+商品,主粮,皇家/冠能/伯纳天纯,客服Bot,月更
+常见病,狗呕吐,禁食4-6h观察，持续呕吐就医,客服Bot,半年更
+服务,寄养,需疫苗本+驱虫，按天计费,客服Bot,季更
+复购,流失提醒,超30天未到店提醒老板,数据看板,周更</pre>
+      </div>
+
+      <!-- 考试 -->
+      <div class="sec" id="exam">
+        <h2>随机考试（实务+普及混出，每次抽 10 题）</h2>
+        <div class="tip">交卷自动判分并标错给解析，记最近 5 次成绩。连续 ≥8 分算过关。错题会告诉你是哪类盲区。</div>
+        <button class="btn" id="startExam">开始考试（抽 10 题）</button>
+        <div id="examBox"></div>
+        <div id="examResult"></div>
+        <div class="hist" id="examHist"></div>
+      </div>
+
+      <!-- 计划表 -->
+      <div class="sec" id="plan">
+        <h2>7 天通关计划（含实操里程碑）</h2>
+        <div class="tip">设起始日后自动高亮「今天」。每天：过对应卡 → 做一个实操动作 → 勾掉。必须完成「验证检查点」才算完成。</div>
+        <div>起始日：<input type="date" id="startD"> <button class="btn2" id="setStart">设定</button> <span id="todayTip" class="tip" style="margin-left:8px"></span></div>
+        <div class="prog"><div class="pf" id="pbar"></div></div>
+        <div id="plandays"></div>
+      </div>
+
+      <!-- FAQ/避坑 -->
+      <div class="sec" id="faq">
+        <h2>FAQ / 避坑指南（遇到问题先来这里查）</h2>
+        <div class="tip">这些问题来自真实交付和 SkillHub 评测反馈。每个答案都带「修复动作」，不是泛泛而谈。</div>
+        <div id="faqlist"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ 数据 ============ */
+const KB=[
+{c:"行业定义",q:"FDE 是什么？",a:"Front-deployment Engineer 前置部署工程师：把 AI 模型变成客户生意里真干活的『AI 员工』，对经营结果负责。",do:"<b>实操：</b>打开 Coze/Dify/扣子 任选一个平台，注册账号，创建一个空 Bot——先理解『Bot=上岗员工』这个心智模型。",check:"验证：你能用一句话把 FDE 和『实施顾问』区分开。",err:"错误对照：如果说不出来区别，回到『角色对比』卡，重写一句话背熟。",tool:"Coze/Dify/扣子"},
+{c:"行业定义",q:"为什么 FDE 这个岗位现在出现？",a:"大模型能力溢出 + 中小企业不会用 + SaaS 卖工具不卖结果。最后一公里缺人。",do:"<b>实操：</b>在腾讯文档列你身边 3 个老板的『AI 想用不会用』痛点，这就是你的客户清单。",check:"验证：3 个痛点都写成『老板语言』（省时间/少流失/多赚钱）。",err:"错误对照：如果写成『缺 RAG』『缺 Agent』，说明还在讲技术语言，改写成『每天少答 100 次微信』。",tool:"腾讯文档"},
+{c:"角色对比",q:"FDE vs 实施顾问？",a:"实施交付『功能上线』按工单；FDE 交付『经营结果』按指标，且背续约率/回款率。",do:"<b>实操：</b>写一句自己的对比话术（卖铲子 vs 帮人种出庄稼），背熟。",check:"验证：对着镜子说一遍，30 秒内讲完。",err:"错误对照：如果话术超过 60 秒或老板听不懂，砍掉技术词，只留『我帮您把 AI 变成真干活的员工』。",tool:"—"},
+{c:"角色对比",q:"FDE vs 客户成功/CSM？",a:"CSM 管续费关系；FDE 管『AI 真上岗』的交付质量，进场更深。",do:"<b>实操：</b>画一张 Venn 图，标出 FDE 独有圈=『部署+SOP+验收』。",check:"验证：能指出 CSM 不管、FDE 必须管的 3 件事。",err:"错误对照：如果重叠区画得比独有区还大，重新理解『FDE 进场交付』的含义。",tool:"画图"},
+{c:"能力模型",q:"FDE 四大能力？",a:"交付操盘、客户沟通、工具落地、商业敏锐度。对应 JD 的 40/20/30/10。",do:"<b>实操：</b>用 1-10 给自己四项打分，最低那项就是本周主攻。",check:"验证：分数写进学习计划表， lowest 项有具体提升动作。",err:"错误对照：如果四项都 ≥8，说明自评过松；找一个人问你『你交付时最卡在哪』。",tool:"—"},
+{c:"能力模型",q:"FDE 对哪些指标负责？",a:"毛利率、续约率、回款率（JD 明写）。一人公司再加单客 LTV。",do:"<b>实操：</b>在飞书表格建一行指标卡：目标毛利91%/续约>70%/回款100%。",check:"验证：指标卡贴在显眼位置，每次交付前先看一眼。",err:"错误对照：如果只谈『上线』不谈『回款』，说明你还在实施顾问思维。",tool:"飞书多维表格"},
+{c:"交付方法论",q:"通用六阶段流水线？",a:"①导入知识库 ②点对点调研 ③架构设计 ④生成5 Skill ⑤部署陪跑 ⑥验收月托。",do:"<b>实操：</b>把六阶段抄进你的交付看板（见沙盘），每接一客填一行。",check:"验证：不看提示，能按顺序说出六阶段并讲出每个阶段交付物。",err:"错误对照：顺序错或说不出交付物，重看沙盘 6 步。",tool:"—"},
+{c:"交付方法论",q:"为什么先调研再建？",a:"防老板不用：让老板自己排痛点优先级并打勾确认，才有 ownership。",do:"<b>实操：</b>设计 5 题调研问卷（复购/流失/客单/损耗/最烦重复活）。",check:"验证：问卷里的问题老板 2 分钟能填完，且能排出 Top1 痛点。",err:"错误对照：如果问卷超过 10 题或全是开放式问题，老板会放弃。改成选择题+排序。",tool:"腾讯文档"},
+{c:"技术概念",q:"RAG 是什么，FDE 怎么用？",a:"检索增强生成：让 AI 先查你知识库再答，避免胡说。FDE 落地靠它。",do:"<b>实操：</b>Coze/Dify 建 Bot→知识库→上传 CSV→开『自动切分』，问它『洗澡多少钱』看是否答对。",check:"验证：问 3 个知识库内问题，全部答对；问 1 个库外问题，AI 说『不知道』。",err:"错误对照：答错→检查 CSV 表头/自动切分/测试问题是否太宽泛；胡说→加提示词『只根据知识库回答，不知道的就说不知道』。",tool:"Coze/Dify 知识库"},
+{c:"技术概念",q:"Agent / 工作流 区别？",a:"Agent=会自己调用工具的 AI；工作流=你定好步骤的流水线。FDE 常用工作流保稳定。",do:"<b>实操：</b>在 Coze/Dify 用『工作流』连『知识库检索→生成回复』两个节点，跑通一条。",check:"验证：工作流能稳定输出格式化答案 3 次不变。",err:"错误对照：输出不稳定→检查节点连接/提示词是否限定了输出格式。",tool:"Coze/Dify 工作流"},
+{c:"技术概念",q:"为什么用低代码不写代码？",a:"FDE 价值在『懂业务+能部署』，不在写代码。低代码让交付边际成本趋零。",do:"<b>实操：</b>确认你三家工具账号（Coze/Dify/飞书）都注册好，零代码起步。",check:"验证：三个账号都能登录，且至少在一个平台创建了 Bot。",err:"错误对照：卡在注册→检查手机号/邮箱/企业认证要求；Dify 自建版需服务器，初学者先用 Coze/扣子。",tool:"Coze/Dify/飞书"},
+{c:"客户行业",q:"FDE 首选哪些行业？",a:"决策链短、女老板多、全国同质、有真实资源的垂直：宠物/烘焙/鲜花。",do:"<b>实操：</b>选一个你最有资源的行业，建一个行业词库（如宠物价目/会员话术）。",check:"验证：能说清你选的行业符合 4 个特征中的哪几个。",err:"错误对照：如果选的行业决策链长（如制造业大 B），先换一个小微场景切入。",tool:"腾讯文档"},
+{c:"客户行业",q:"怎么向老板翻译需求？",a:"用『企业家语言』：省多少小时、挽回多少流失会员、ROI 多久回本。",do:"<b>实操：</b>把一句技术需求（如『接 RAG』）改写成老板能懂的『少答100次微信』。",check:"验证：找一个非技术朋友听一遍，对方能复述出价值。",err:"错误对照：朋友听不懂→删掉所有英文缩写和技术动词。",tool:"—"},
+{c:"商业模式",q:"FDE 的定价漏斗 L0-L4？",a:"L0免费自查表→L1 ¥1980体检→L2 ¥6800-9800上岗包→L3 ¥3-5万班子→L4 ¥980-1980/月托。",do:"<b>实操：</b>在飞书建漏斗表，填你第一个客户的落点（建议从 L2 起）。",check:"验证：能解释每个层级交付什么、客户为什么买单。",err:"错误对照：L2 报成 L1 价格→重新算工时和 ROI，不要靠低价抢单。",tool:"飞书多维表格"},
+{c:"商业模式",q:"月托为什么是核心？",a:"一次性交付 LTV 低；月托=持续收入+护城河（知识库越养越准）。",do:"<b>实操：</b>写一份月托 SOP：每周知识库巡检1次+看板周一推老板。",check:"验证：月托 SOP 写在文档里，且有明确的客户可见动作。",err:"错误对照：月托只是『有问题找我』→改成固定动作，客户才感知价值。",tool:"—"},
+{c:"团队赋能",q:"没团队怎么『赋能』？",a:"把交付写成可复制 Skill 包+SOP，兼职/客户内部人照做即达标，比养人 scalable。",do:"<b>实操：</b>把你的六阶段落成一份 SOP 文档，定为团队（未来）基线。",check:"验证：SOP 让一个没有 FDE 经验的人能照做前 3 阶段。",err:"错误对照：SOP 只有你自己能看懂→加截图/步骤编号/检查点。",tool:"腾讯文档"},
+{c:"团队赋能",q:"赋能体系三件套？",a:"操作培训 + 客户话术 + 现场排查手册。对应博商 JD 的『赋能体系』。",do:"<b>实操：</b>写『老板三连问』标准应答：和ChatGPT区别/数据安全/ROI回本。",check:"验证：三连问每题都能在 30 秒内答完。",err:"错误对照：答案太长或带技术词→重写，只讲老板关心的结果。",tool:"—"},
+{c:"趋势壁垒",q:"FDE 的行业窗口期？",a:"现在供给稀缺、需求爆发。先占垂直（宠物）者拿定价权。",do:"<b>实操：</b>在小红书/视频号发一条『宠物店AI上岗』内容，测需求。",check:"验证：内容发出后 24h 内看互动/私信/评论数。",err:"错误对照：发了没人看→检查是否带引流词/是否纯广告/账号是否养号。",tool:"小红书/视频号"},
+{c:"趋势壁垒",q:"FDE 的护城河在哪？",a:"不在会用 Coze（谁都能学），在垂直案例库+算账能力+流水线资产。",do:"<b>实操：</b>每交付一客，沉淀一个『行业上岗包』到你的知识库目录。",check:"验证：知识库目录里有 ≥1 个可复用模板。",err:"错误对照：没有沉淀→下次同类型客户重新做，浪费工时。",tool:"—"},
+{c:"低代码实操",q:"第一步怎么建知识库？",a:"收集客户价目/会员/常客/常见病→CSV→上传平台知识库→开自动切分。",do:"<b>实操：</b>下载本系统 CSV→上传 Coze/Dify→问『会员有什么权益』验证命中。",check:"验证：3 个知识库内问题全部答对。",err:"错误对照：答错→检查 CSV 编码（UTF-8）、表头无空格、已开自动切分。",tool:"Coze/Dify 知识库"},
+{c:"低代码实操",q:"五个 Skill 怎么定？",a:"客服售后代班、营销拓客、采购询价、推广宣传、运营数据看板。",do:"<b>实操：</b>在平台建第一个『客服Bot』绑定知识库，能答价目即过关。",check:"验证：客服 Bot 能连续答对 5 个价目/会员问题。",err:"错误对照：答错→回知识库检查；答不出→检查 Bot 是否绑定了知识库。",tool:"Coze/Dify"},
+{c:"低代码实操",q:"怎么部署到老板日常入口？",a:"Coze Bot 发布到企业微信/服务号/飞书，老板在常用入口 @Bot 即用。",do:"<b>实操：</b>平台『发布』→选『企业微信』或『飞书』→老板对话测试。",check:"验证：老板在自己的手机上能成功唤醒 Bot 并收到正确回复。",err:"错误对照：发布失败→检查企业认证/管理员授权/发布范围；老板收不到→确认在发布范围内。",tool:"企微/飞书"},
+{c:"低代码实操",q:"验收单怎么写？",a:"六阶段勾选+老板签字+回款节点（签约50%/验收50%）+月托条款。",do:"<b>实操：</b>用腾讯文档做一张验收单模板，留空给每客填。",check:"验证：验收单上的回款节点和交付标准一一对应。",err:"错误对照：验收标准模糊→改成可验证动作，如『客服 Bot 能答对 10 个价目问题』。",tool:"腾讯文档"},
+{c:"话术",q:"老板三连问之『和ChatGPT区别』？",a:"『ChatGPT 不懂你店；我装的 Bot 读了你价目会员，只答你家的，还能进你企微。』",do:"<b>实操：</b>对着镜子背三遍，录 30 秒语音自检。",check:"验证：30 秒内讲完，不带技术词。",err:"错误对照：超过 30 秒→删到一句话。",tool:"—"},
+{c:"话术",q:"老板三连问之『数据安全』？",a:"『知识库只你店可见，不进公开模型；企微内闭环，可签保密条款。』",do:"<b>实操：</b>把这句话写进你的标准提案 PPT 的『安全』页。",check:"验证：PPT 安全页只有这 1 页，不超过 3 句话。",err:"错误对照：安全页写太多→老板反而怀疑你在掩饰。",tool:"—"},
+{c:"话术",q:"老板三连问之『ROI 多久回本』？",a:"『店员每天省2h重复活≈月省¥1500人力；L2 包 ¥6800，约4-5个月回本，之后净赚。』",do:"<b>实操：</b>用客户真实工时算一笔账，做成『回本测算卡』。",check:"验证：测算卡里的数字客户认可，不是你自己编的。",err:"错误对照：数字客户不认→请他给你真实工时/工资，再算。",tool:"飞书多维表格"},
+{c:"面试",q:"面试必杀：FDE vs 实施？",a:"卖结果 vs 卖功能；背续约/回款 vs 背上线。一句话钉死。",do:"<b>实操：</b>背『D6 必杀3题』话术（见 FDE面试开口弹药.html）。",check:"验证：能脱稿讲 3 分钟完整交付故事。",err:"错误对照：卡壳→对着镜子再练 5 遍。",tool:"—"},
+{c:"面试",q:"面试必杀：没带团队凭什么管？",a:"管的是交付质量基线，我用模板化把下限钉死，比养人可控可复制。",do:"<b>实操：</b>准备『模板化赋能』案例：六阶段写成 Skill 包。",check:"验证：能举出 1 个具体模板名称和用法。",err:"错误对照：只说『我有 SOP』拿不出→把本系统 SOP 打印出来。",tool:"—"},
+];
+
+const EXAM=[
+{q:"FDE 的核心交付物是？",o:["软件功能上线","经营结果上岗","License 授权","培训课件"],a:1,e:"FDE 卖结果不卖工具，对续约/回款负责。"},
+{q:"六阶段流水线第一步是？",o:["生成 Skill","导入知识库","部署企微","验收"],a:1,e:"先有知识库 AI 才懂这家店。"},
+{q:"在 Coze/Dify 让 AI 不胡说，靠什么？",o:["Prompt 更长","RAG 知识库","多招客服","换模型"],a:1,e:"RAG 先检索再生成，答案有依据。"},
+{q:"老板三连问不含哪个？",o:["和ChatGPT区别","数据安全","ROI回本","你们公司多大"],a:3,e:"三连问是区别/安全/回本，关乎决策。"},
+{q:"FDE 对哪三个指标负责？",o:["DAU/留存/转化","毛利/续约/回款","bug数/工单","粉丝量"],a:1,e:"JD 明写毛利率、续约率、回款率。"},
+{q:"月托的核心价值是？",o:["一次性收钱","持续收入+养准知识库","少交付","降客单"],a:1,e:"月托=复购+护城河。"},
+{q:"导入知识库时 CSV 应开什么？",o:["自动切分","加密","压缩","分享"],a:0,e:"自动切分让长文本变可检索片段。"},
+{q:"FDE 首选垂直行业特征？",o:["决策链长","决策短/同质/有资源","纯线上","外资"],a:1,e:"宠物/烘焙/鲜花符合。"},
+{q:"为什么用低代码不写代码？",o:["不会写","交付边际成本趋零+价值在业务","省钱","潮流"],a:1,e:"FDE 价值在懂业务能部署。"},
+{q:"验收回款节奏建议？",o:["全款预付","签约50%+验收50%","月付","免费"],a:1,e:"锁回款100%。"},
+{q:"工作流 vs Agent 正确的是？",o:["一样","工作流=你定步骤保稳定；Agent=自调用工具","Agent更差","都用不到"],a:1,e:"FDE 常用工作流保稳定。"},
+{q:"护城河不在？",o:["垂直案例库","算账能力","流水线资产","会点 Coze 按钮"],a:3,e:"工具谁都能学。"},
+{q:"L2 上岗包定价区间？",o:["免费","¥1980","¥6800-9800","¥30万"],a:2,e:"L0免费/L1¥1980/L2主力/L4月托。"},
+{q:"客户调研目的？",o:["凑数","让老板认账痛点优先级防不用","显得专业","拖时间"],a:1,e:"ownership 来自自己排优先级。"},
+{q:"Coze/Dify Bot 发布到哪老板最常用？",o:["另一个网站","企业微信/服务号/飞书","邮件","短信"],a:1,e:"进日常入口才用得起来。"},
+{q:"FDE 与实施顾问最大不同？",o:["工资","背结果指标 vs 背上线","公司","地点"],a:1,e:"责任对象不同。"},
+{q:"一人公司扩大该招？",o:["全职中层","会开你Skill的兼职FDE","外包全部","不扩"],a:1,e:"轻资产纪律：别 premature scaling。"},
+{q:"行业窗口期判断？",o:["已过","供给稀缺需求爆发先占垂直","永远平等","只大厂能玩"],a:1,e:"先占者拿定价权。"},
+{q:"回本测算用老板什么语言？",o:["token 成本","省多少小时/挽回多少流失","模型参数","代码行数"],a:1,e:"企业家听得懂的语言。"},
+{q:"知识库更新频率由谁定？",o:["随便","按业务变化(价目月更/常见病半年更)","从不","客户"],a:1,e:"模板里已标更新频率。"},
+{q:"面试被问没带团队怎么答？",o:["认输","模板化钉死交付下限比养人 scalable","编经历","不答"],a:1,e:"管质量基线非人头数。"},
+{q:"FDE 终局像谁？",o:["外包公司","麦肯锡式认证合作伙伴平台","培训机构","工具商"],a:1,e:"把上岗包变可授权模板。"},
+{q:"数据看板推给老板频率？",o:["年","周(周一推)","从不","实时"],a:1,e:"周度节奏最佳。"},
+{q:"哪个是『先尝甜头』动作？",o:["全包一次上","先装1个客服Bot答价目","不交付","只培训"],a:1,e:"降信任门槛。"},
+{q:"飞书多维表格在 FDE 里干啥？",o:["聊天","做交付看板/指标卡/漏斗","写代码","画图"],a:1,e:"轻量数据汇总。"},
+{q:"腾讯文档在 FDE 里干啥？",o:["存储","调研问卷/架构图/验收单/SOP","跑模型","部署"],a:1,e:"协作与文档交付。"},
+{q:"单客户毛利率目标约？",o:["30%","60%","91%","0"],a:2,e:"低代码边际成本极低。"},
+{q:"续约率目标？",o:[">70%",">30%","不需要","100%强制"],a:0,e:"月托撑续约。"},
+{q:"FDE 不卖什么？(slogan)",o:["结果","课/工具","服务","咨询"],a:1,e:"不卖课只装人。"},
+{q:"准入第一步该做？",o:["招人","免费自查表让老板自认痛点","融资","开发APP"],a:1,e:"L0 钩子。"},
+];
+
+const PLAN=[
+{d:1,t:"定位+映射",k:"过『行业定义/角色对比』卡，把 FDE 说清楚",a:"注册 Coze/Dify/飞书三账号，零代码起步",ck:"验证：能用 30 秒讲清 FDE 与实施顾问的区别"},
+{d:2,t:"交付叙事",k:"背 D2 讲述稿（见开口弹药），过『交付方法论』卡",a:"用腾讯文档画一张六阶段架构图",ck:"验证：能不看提示说出六阶段及交付物"},
+{d:3,t:"低代码工具",k:"过『技术概念/低代码实操』卡，懂 RAG/工作流",a:"Coze/Dify 上传 CSV 知识库，问『洗澡多少钱』验证命中",ck:"验证：3 个库内问题答对，1 个库外问题说不知道"},
+{d:4,t:"客户与话术",k:"过『客户行业/话术』卡，三连问背熟",a:"写一份『回本测算卡』用老板语言算账",ck:"验证：找一个非技术朋友听一遍，对方能复述价值"},
+{d:5,t:"赋能与 SOP",k:"过『团队赋能/商业模式』卡",a:"把六阶段落成 SOP 文档+月托 SOP",ck:"验证：没经验的人能照 SOP 做前 3 阶段"},
+{d:6,t:"全真模拟",k:"过『面试』卡，背 D6 必杀3题",a:"Coze/Dify 建第一个客服 Bot 跑通『答价目』演示",ck:"验证：客服 Bot 连续答对 5 个价目/会员问题"},
+{d:7,t:"收口+上岗",k:"做一套考试≥8分；复盘",a:"在沙盘勾完六步，导出 CSV 给一家真实/演示店",ck:"验证：考试≥8 分，沙盘 6 步全部完成"},
+];
+
+const START_STAGES=[
+{t:"刚听说 FDE",d:"你现在只需要建立心智模型：FDE = 把 AI 装成员工。",action:"打开『知识库』Tab，看 5 张卡并完成 1 个实操动作。",file:"知识库"},
+{t:"准备面试 FDE",d:"面试不是背概念，是讲一个『我能让 AI 上岗』的故事。",action:"打开『考试』做 1 次摸底，再打开 FDE面试开口弹药.html 背讲述稿。",file:"面试开口弹药"},
+{t:"想接单/创业",d:"先算清账，再动手做。定价漏斗和体检表是你的售前武器。",action:"打开 FDE最后一公里_低代码实操深度手册.html 填 L0–L4 定价漏斗。",file:"低代码实操深度手册"},
+{t:"有具体客户（宠物店）",d:"直接用六阶段沙盘给客户演示，CSV 导进去就能跑。",action:"打开『实操沙盘』Tab，下载 CSV 导入 Coze/Dify，测试问答。",file:"实操沙盘"},
+{t:"交付中卡住了",d:"先定位问题类型：技术/客户/回款/话术。",action:"打开『FAQ/避坑』Tab，按关键词搜索你的问题。",file:"FAQ/避坑"},
+];
+
+const FAQ=[
+{q:"我完全没技术背景，能学 FDE 吗？",a:"能。FDE 的核心是『懂业务+会部署+能算账』。本系统所有实操都在 Coze/Dify/飞书等低代码平台完成，不需要写代码。但你需要：会用 Excel/CSV、会注册账号、愿意点按钮试错。"},
+{q:"知识库上传后，AI 答非所问怎么办？",a:"排查 4 步：① CSV 格式是否标准（表头：类别,场景/问题,标准内容,适用入口,更新频率）；② 平台是否开了『自动切分』；③ 测试问题是否太宽泛，先用知识库原句提问；④ 加提示词『只根据知识库回答，不知道就说不知道』。"},
+{q:"老板说『这个和 ChatGPT 有什么区别』？",a:"标准话术：『ChatGPT 是通用大脑，不懂您店的价目和会员。我给您装的是只读您店知识库、长在您企微里的专属员工，答错了我负责调。』"},
+{q:"客户上线后不用怎么办？",a:"根因 90% 是调研没做透。交付前必须让老板自己排痛点优先级并签字确认。交付后第一周每天问『今天 Bot 帮到您了吗』，第二周起每周一看板推送。"},
+{q:"企微发布失败 / 老板收不到 Bot？",a:"检查 5 项：① Coze/平台账号是否完成实名/企业认证；② 企业微信管理员是否授权了第三方应用；③ 发布范围是否选了『全体成员』；④ 老板是否在发布范围内；⑤ 重新『更新发布』一次，等 5 分钟再试。"},
+{q:"Dify 私有部署要花多少钱？",a:"最小成本：一台 2C4G 云服务器（约 ¥100–200/月）+ 对象存储 + 域名/SSL。如果客户连这都舍不得，说明不是 L2/L3 客户，退回 Coze 方案或只做 L1 体检。"},
+{q:"月托客户不续费怎么办？",a:"预防：月托条款里写明『每周知识库巡检 + 周一数据看板推送 + 每月 1 次 15 分钟复盘』，让客户看到 Bot 在干活。挽回：提前 15 天触发续约提醒，展示过去 30 天节省的工时/挽回的会员。"},
+{q:"报价怎么定？客户嫌贵怎么办？",a:"不要降价，要换算。L2 ¥6800 = 一个店员 1.5–2 个月工资，但 Bot 可以 7×24 小时答价目、不辞职、不培训。给客户算：省 2 小时/天 × 25 天 × ¥30/小时 = ¥1500/月，4–5 个月回本。"},
+{q:"面试时被问『你没带过团队怎么管交付』？",a:"答：『我管的是交付质量基线，不是人头。我把六阶段写成 Skill 包和 SOP，兼职或客户内部人照做就能达标，比靠个人经验可复制。』"},
+{q:"可以只卖培训/课程吗？",a:"不建议。Slogan 是『不卖课，只装人』。只卖课没有护城河，也拿不到经营结果。课程最多是 L0 钩子或 L4 月托里的增值服务。"},
+{q:"先做哪个行业？",a:"决策链短、女老板多、全国同质、你有真实资源。宠物/烘焙/鲜花三选一。不要同时做三个。"},
+{q:"怎么防止客户白嫖方案？",a:"L0 免费自查表 → L1 ¥1980 体检 → 才出 L2 方案。体检前不给完整架构图，只给『问题清单 + 大致方向』。"},
+{q:"知识库多久更新一次？",a:"价目/商品月更，会员/服务季更，常见病/FAQ 半年更或随业务变化。月托服务必须包含『知识库巡检』。"},
+{q:"多个客户怎么复制？",a:"每交付一个客户，沉淀一个『行业上岗包』：知识库模板 + 调研问卷 + 5 Skill 配置 + 验收单。下次同行业客户 80% 复用。"},
+{q:"怎么证明自己不是『只会用 AI 工具』？",a:"三件套：① 算账能力，给客户算清食材占比/隐性浪费/人效；② 垂直案例，哪怕第一个客户是 demo，也要有完整沙盘；③ 流水线资产，六阶段 SOP + Skill 包 + 验收单。"},
+];
+
+const PLATFORMS={
+  coze:{name:"Coze / 扣子",steps:[
+    {s:"① 导入知识库（0.5h）",t:"Coze 建 Bot → 知识库 → 上传 CSV → 开『自动切分』，等索引完成。",x:"交付物：知识库 v1 已索引",e:"常见问题：答非所问 → 检查 CSV 表头/自动切分/测试问题是否太宽泛"},
+    {s:"② 点对点调研（1h）",t:"腾讯文档 5 题问卷发老板填，按『频次×金额』排痛点，老板打勾确认。",x:"交付物：痛点清单（老板已认账）",e:"常见问题：老板不填 → 改成选择题+排序，2 分钟完成"},
+    {s:"③ 架构设计（1h）",t:"画前中后台：前=获客、中=转化、后=复购，告诉老板 AI 在哪替他干。",x:"交付物：一页架构图",e:"常见问题：老板听不懂 → 只用『省时间/少流失/多赚钱』三句话解释"},
+    {s:"④ 生成 5 Skill（2h）",t:"客服/营销/采购/推广/数据看板 五个 Bot 或工作流，绑定知识库。",x:"交付物：5 个可用 Skill",e:"常见问题：输出不稳定 → 用工作流固定步骤，加输出格式限制"},
+    {s:"⑤ 部署+陪跑（1h+）",t:"Coze 发布到企微/服务号，老板 @Bot；前 3 天你每日代发 1 条让他见效果。",x:"交付物：上线+3天陪跑",e:"常见问题：发布失败 → 检查企业认证/管理员授权/发布范围"},
+    {s:"⑥ 验收+月托（0.5h）",t:"出验收单老板签字 → 收验收款 50% → 转月托（¥980-1980/月）。",x:"交付物：回款100%+月托合同",e:"常见问题：回款慢 → 验收标准必须可量化，如『客服 Bot 答对 10 题』"},
+  ]},
+  dify:{name:"Dify（可私有部署）",steps:[
+    {s:"① 导入知识库（0.5h）",t:"Dify 创建应用 → 知识库 → 上传 CSV → 选『自动分段』+ embedding 模型，等索引完成。",x:"交付物：知识库 v1 已索引",e:"常见问题：索引失败 → 检查文件编码 UTF-8，模型 API Key 是否有效"},
+    {s:"② 点对点调研（1h）",t:"腾讯文档 5 题问卷发老板填，按『频次×金额』排痛点，老板打勾确认。",x:"交付物：痛点清单（老板已认账）",e:"常见问题：老板不填 → 改成选择题+排序"},
+    {s:"③ 架构设计（1h）",t:"用 Dify 的『工作流』画出前中后台：前=获客、中=转化、后=复购。",x:"交付物：一页架构图+工作流草图",e:"常见问题：工作流太复杂 → 先做 1 条『知识库检索→生成回复』跑通"},
+    {s:"④ 生成 5 Skill（2h）",t:"在 Dify 创建 5 个 Chatflow/Agent：客服/营销/采购/推广/数据看板，分别绑定知识库。",x:"交付物：5 个可用 Skill",e:"常见问题：Agent 乱调用工具 → 先禁用多余工具，只保留知识库检索"},
+    {s:"⑤ 部署+陪跑（1h+）",t:"Dify 发布为 WebApp/嵌入代码/飞书/企微，老板在常用入口使用。",x:"交付物：上线+3天陪跑",e:"常见问题：嵌入失败 → 检查域名白名单/HTTPS/回调地址"},
+    {s:"⑥ 验收+月托（0.5h）",t:"出验收单老板签字 → 收验收款 50% → 转月托（¥980-1980/月）。",x:"交付物：回款100%+月托合同",e:"常见问题：回款慢 → 验收标准量化"},
+  ]},
+  fastgpt:{name:"FastGPT / 智谱",steps:[
+    {s:"① 导入知识库（0.5h）",t:"FastGPT 创建知识库 → 上传 CSV → 选『QA 拆分』或『直接分段』，等训练完成。",x:"交付物：知识库 v1 已索引",e:"常见问题：训练失败 → 检查 CSV 格式和模型配额"},
+    {s:"② 点对点调研（1h）",t:"腾讯文档 5 题问卷发老板填，按『频次×金额』排痛点，老板打勾确认。",x:"交付物：痛点清单（老板已认账）",e:"常见问题：老板不填 → 改成选择题+排序"},
+    {s:"③ 架构设计（1h）",t:"画前中后台：前=获客、中=转化、后=复购，选定 FastGPT 的接入方式。",x:"交付物：一页架构图",e:"常见问题：接入方式太多选不定 → 先用 Web 分享链接测试"},
+    {s:"④ 生成 5 Skill（2h）",t:"FastGPT 创建 5 个应用：客服/营销/采购/推广/数据看板，绑定知识库。",x:"交付物：5 个可用 Skill",e:"常见问题：回复格式乱 → 在提示词里限定输出模板"},
+    {s:"⑤ 部署+陪跑（1h+）",t:"FastGPT 发布为网页/嵌入企业微信/飞书/公众号，老板 @Bot 使用。",x:"交付物：上线+3天陪跑",e:"常见问题：接入失败 → 检查 API Key 和回调地址"},
+    {s:"⑥ 验收+月托（0.5h）",t:"出验收单老板签字 → 收验收款 50% → 转月托（¥980-1980/月）。",x:"交付物：回款100%+月托合同",e:"常见问题：回款慢 → 验收标准量化"},
+  ]},
+  feishu:{name:"飞书多维表格 + 飞书 Bot",steps:[
+    {s:"① 导入知识库（0.5h）",t:"飞书多维表格创建知识库表 → 导入 CSV → 用『机器人』或『自动化流程』读取。",x:"交付物：知识库表已导入",e:"常见问题：机器人读不到表 → 检查权限和字段名"},
+    {s:"② 点对点调研（1h）",t:"飞书问卷 5 题发老板填，按『频次×金额』排痛点，老板打勾确认。",x:"交付物：痛点清单（老板已认账）",e:"常见问题：老板不填 → 改成选择题+排序"},
+    {s:"③ 架构设计（1h）",t:"用飞书画板或文档画前中后台，数据看板直接建在多维表格里。",x:"交付物：一页架构图+数据看板雏形",e:"常见问题：看板太复杂 → 先做『本周新增会员/流失提醒』两个指标"},
+    {s:"④ 生成 5 Skill（2h）",t:"飞书机器人/自动化流程实现：客服/营销/采购/推广/数据看板。",x:"交付物：5 个可用 Skill",e:"常见问题：自动化不触发 → 检查触发条件和权限"},
+    {s:"⑤ 部署+陪跑（1h+）",t:"飞书 Bot 加入群聊/私信，老板在飞书里 @Bot；前 3 天每日推送 1 条效果。",x:"交付物：上线+3天陪跑",e:"常见问题：Bot 不回复 → 检查是否加入群聊/权限是否开启"},
+    {s:"⑥ 验收+月托（0.5h）",t:"出验收单老板签字 → 收验收款 50% → 转月托（¥980-1980/月）。",x:"交付物：回款100%+月托合同",e:"常见问题：回款慢 → 验收标准量化"},
+  ]},
+};
+
+const CSV="类别,场景/问题,标准内容,适用入口,更新频率\n价目,洗护套餐怎么收费,小型犬洗澡39元/中型59元/大型89元，含基础护理与吹干,客服Bot,月更\n价目,驱虫价格,体内驱虫49元/体外69元，套餐更优惠,客服Bot,季更\n会员,会员有什么权益,银卡充1000享9折、金卡充3000享85折、各赠1次洗护,客服Bot,季更\n会员,怎么升级会员,单次消费满500自动升银卡，系统标记,客服Bot,年更\n商品,卖哪些主粮,皇家/冠能/伯纳天纯，价格区间见价目表,客服Bot,月更\n商品,猫砂推荐,豆腐砂19.9元/膨润土12.9元，可到店自提,客服Bot,月更\n常见病,狗狗呕吐怎么办,先禁食4-6小时观察，持续呕吐或带血立即就医,客服Bot,半年更\n常见病,猫打喷嚏,偶发单喷嚏无碍，伴流涕发烧需就诊,客服Bot,半年更\n服务,寄养需要什么,需疫苗本+近期驱虫记录，按天计费含粮,客服Bot,季更\n服务,营业时间,每日9:00-20:00，周三休店,客服Bot,年更\n营销,新客首单优惠,首单洗护立减20元，限首次到店,营销Bot,月更\n复购,会员多久没来提醒,超30天未到店自动提醒老板跟进,数据看板,周更\n";
+
+/* ============ 渲染 ============ */
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+
+// nav
+$$(".nav button").forEach(b=>b.onclick=()=>{$$(".nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".sec").forEach(s=>s.classList.remove("on"));$("#"+b.dataset.t).classList.add("on");});
+
+// start guide
+const scBox=$("#startCards");
+START_STAGES.forEach((s,i)=>{
+  const d=document.createElement("div");d.className="start-card";d.innerHTML=`<div class="t">${s.t}</div><div class="d">${s.d}</div>`;
+  d.onclick=()=>{
+    $$(".start-card").forEach(x=>x.classList.remove("on"));d.classList.add("on");
+    $("#startDetail").style.display="block";
+    $("#sdTitle").textContent="今天只做一件事："+s.action;
+    $("#sdBody").innerHTML=`<ul><li>打开文件：${s.file}</li><li>完成这个动作，再进入下一阶段。</li><li>不要同时开多个阶段，贪多嚼不烂。</li></ul>`;
+  };
+  scBox.appendChild(d);
+});
+
+// KB filter
+const cats=[...new Set(KB.map(x=>x.c))];
+const kf=$("#kf");cats.forEach((c,i)=>{const b=document.createElement("button");b.textContent=c;(i===0)&&b.classList.add("on");b.onclick=()=>{$$("#kf button").forEach(x=>x.classList.remove("on"));b.classList.add("on");renderKB(c);};kf.appendChild(b);});
+function renderKB(cat){
+  const box=$("#klist");box.innerHTML="";
+  KB.filter(x=>x.c===cat).forEach((x,idx)=>{
+    const d=document.createElement("div");d.className="card";
+    d.innerHTML=`<span class="cat">${x.c}</span><div class="q">${x.q}</div><div class="a">${x.a}</div><div class="do">${x.do}</div><div class="check">✅ ${x.check}</div><div class="err" id="err-${cat}-${idx}">❌ ${x.err}</div><div class="tool">工具：${x.tool}</div><span class="toggle" data-tgt="err-${cat}-${idx}">看报错对照</span>`;
+    box.appendChild(d);
+  });
+  box.querySelectorAll(".toggle").forEach(t=>t.onclick=function(){
+    const el=$("#"+this.dataset.tgt);el.style.display=el.style.display==="block"?"none":"block";this.textContent=el.style.display==="block"?"隐藏报错对照":"看报错对照";
+  });
+}
+renderKB(cats[0]);
+
+// Platform selector
+let curPlat="coze";
+const platSel=$("#platSel");
+Object.keys(PLATFORMS).forEach(k=>{
+  const b=document.createElement("button");b.className="btn3"+(k==="coze"?" on":"");b.textContent=PLATFORMS[k].name;b.dataset.p=k;
+  b.onclick=()=>{curPlat=k;$$("#platSel button").forEach(x=>x.classList.remove("on"));b.classList.add("on");renderSand();};
+  platSel.appendChild(b);
+});
+function renderSand(){
+  const sl=$("#sandlist");sl.innerHTML="";
+  PLATFORMS[curPlat].steps.forEach((x,i)=>{
+    const d=document.createElement("div");d.className="sand";
+    d.innerHTML=`<span class="sn">${i+1}</span><b>${x.s}</b><div class="st">${x.t}</div><div class="sx">${x.x}</div><div class="err">⚠️ ${x.e}</div>`;
+    sl.appendChild(d);
+  });
+}
+renderSand();
+
+// board
+const LSb="fde_deep_board";let bs=JSON.parse(localStorage.getItem(LSb)||"{}");const bnm=["待开始","进行中","已完成"];
+$$("#board .cell").forEach(c=>{const k=c.dataset.k;if(bs[k]!=null){c.className="cell s"+bs[k];c.textContent=bnm[bs[k]];}c.onclick=()=>{let v=(bs[k]||0)+1;if(v>2)v=0;bs[k]=v;c.className="cell s"+v;c.textContent=bnm[v];localStorage.setItem(LSb,JSON.stringify(bs));};});
+
+// CSV download
+$("#csvBtn").onclick=()=>{const b=new Blob(["\uFEFF"+CSV],{type:"text/csv;charset=utf-8"});const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download="宠物店知识库导入模板.csv";a.click();URL.revokeObjectURL(u);};
+
+// Exam
+const LSe="fde_deep_exam";$("#startExam").onclick=()=>{const pool=[...EXAM];const pick=[];while(pick.length<10&&pool.length){pick.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);}const box=$("#examBox");box.innerHTML="";pick.forEach((q,i)=>{const d=document.createElement("div");d.className="exam-q";let opts=q.o.map((o,j)=>`<label data-i="${j}">${String.fromCharCode(65+j)}. ${o}</label>`).join("");d.innerHTML=`<div class="qt">${i+1}. ${q.q}</div>${opts}<div class="exp">${q.e}</div>`;box.appendChild(d);});$("#examResult").innerHTML="";const btn=document.createElement("button");btn.className="btn";btn.textContent="交卷判分";btn.onclick=()=>{let sc=0;box.querySelectorAll(".exam-q").forEach((d,i)=>{const chosen=d.querySelector("label.on");const exp=d.querySelector(".exp");exp.style.display="block";const labels=d.querySelectorAll("label");labels.forEach((l,j)=>{if(j===pick[i].a)l.classList.add("ok");});if(chosen&&+chosen.dataset.i===pick[i].a){sc++;}else if(chosen){chosen.classList.add("no");}});$("#examResult").innerHTML=`<div class="score">得分：${sc}/10 ${sc>=8?"✅ 过关":"⚠️ 再刷一遍（目标 ≥8 分）"}</div>`;let hist=JSON.parse(localStorage.getItem(LSe)||"[]");hist.unshift(sc);hist=hist.slice(0,5);localStorage.setItem(LSe,JSON.stringify(hist));showHist();};box.appendChild(btn);};
+function showHist(){let hist=JSON.parse(localStorage.getItem(LSe)||"[]");$("#examHist").textContent=hist.length?("历史成绩(最近5次)："+hist.join(" / ")+" 分"):"";}
+showHist();
+document.addEventListener("click",e=>{if(e.target.matches("#examBox label")){const g=e.target.parentElement;g.querySelectorAll("label").forEach(l=>l.classList.remove("on"));e.target.classList.add("on");}});
+
+// Plan
+const LSp="fde_deep_plan";let ps=JSON.parse(localStorage.getItem(LSp)||"{}");let start=localStorage.getItem("fde_deep_start")||"";
+function renderPlan(){const box=$("#plandays");box.innerHTML="";const today=new Date();let todayIdx=-1;if(start){const sd=new Date(start);const diff=Math.floor((today-sd)/864e5)+1;todayIdx=diff;}PLAN.forEach((p,i)=>{const d=document.createElement("div");d.className="plan-day"+(i+1===todayIdx?" today":"");const done=ps[p.d]?"checked":"";d.innerHTML=`<div class="dh">Day ${p.d} · ${p.t} ${i+1===todayIdx?"📍今天":""}</div><div class="kd">📖 ${p.k}</div><div class="ad">🛠 ${p.a}</div><div class="ck">✅ ${p.ck}</div><div class="cb"><input type="checkbox" data-d="${p.d}" ${done}> 已完成（含验证检查点）</div>`;box.appendChild(d);});box.querySelectorAll("input").forEach(c=>c.onchange=()=>{ps[c.dataset.d]=c.checked;localStorage.setItem(LSp,JSON.stringify(ps));updProg();});updProg();
+ if(todayIdx>0&&todayIdx<=7){$("#todayTip").textContent="今天是 Day "+todayIdx+"，做上面高亮项";}else if(todayIdx>7){$("#todayTip").textContent="计划已完成，进入滚动复习";}else{$("#todayTip").textContent="先设起始日";}}
+function updProg(){const n=Object.values(ps).filter(Boolean).length;const pct=Math.round(n/PLAN.length*100);$("#pbar").style.width=pct+"%";}
+$("#setStart").onclick=()=>{start=$("#startD").value;if(start){localStorage.setItem("fde_deep_start",start);renderPlan();}};
+if(start){$("#startD").value=start;}
+renderPlan();
+
+// FAQ
+const faqBox=$("#faqlist");
+FAQ.forEach((f,i)=>{
+  const q=document.createElement("div");q.className="faq-q";q.textContent=f.q;
+  const a=document.createElement("div");a.className="faq-a";a.textContent=f.a;
+  q.onclick=()=>{a.style.display=a.style.display==="block"?"none":"block";q.style.color=a.style.display==="block"?"#c0392b":"#1f2a44";q.textContent=(a.style.display==="block"?"▼ ":"▶ ")+f.q;};
+  q.textContent="▶ "+f.q;
+  faqBox.appendChild(q);faqBox.appendChild(a);
+});
+</script>
+</body>
+</html>

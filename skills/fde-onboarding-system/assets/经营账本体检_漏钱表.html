@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>经营账本体检 · 漏钱表（FDE 上岗 Day-0）</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#eef1f5;color:#1d2129;line-height:1.6;padding:16px;}
+.wrap{max-width:1000px;margin:0 auto;}
+.bg{background:#fff;border-radius:12px;box-shadow:0 3px 14px rgba(0,0,0,.07);margin-bottom:16px;overflow:hidden;}
+.bh{background:linear-gradient(135deg,#1f2a44,#2f3e63);color:#fff;padding:16px 20px;}
+.bh h1{font-size:19px;}.bh p{font-size:12px;opacity:.85;margin-top:4px;}
+.bb{padding:14px 20px 20px;}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
+.nav button{flex:1;min-width:90px;border:0;background:#eef0f3;color:#344056;padding:9px 6px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600;}
+.nav button.on{background:#c0392b;color:#fff;}
+.sec{display:none;}.sec.on{display:block;}
+h2{font-size:15px;color:#c0392b;margin:14px 0 8px;border-left:4px solid #c0392b;padding-left:9px;}
+.tip{font-size:12px;color:#8a94a6;margin-bottom:10px;}
+.field{display:flex;align-items:center;gap:10px;background:#fafbfc;border:1px solid #eef0f3;border-radius:10px;padding:9px 12px;margin:7px 0;}
+.field label{font-size:13px;color:#344056;flex:1;}
+.field input{width:130px;border:1px solid #d6dbe2;border-radius:7px;padding:7px 9px;font-size:13px;text-align:right;}
+.field .u{font-size:12px;color:#8a94a6;width:34px;}
+.field .est{font-size:10px;color:#b9770e;background:#fdf3e0;border-radius:5px;padding:1px 6px;margin-left:4px;}
+.cards{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;}
+.rc{flex:1;min-width:150px;background:#fafbfc;border:1px solid #eef0f3;border-radius:10px;padding:12px 14px;text-align:center;}
+.rc .t{font-size:12px;color:#8a94a6;}
+.rc .n{font-size:22px;font-weight:800;margin-top:4px;}
+.rc.leak .n{color:#c0392b;}
+.rc.get .n{color:#1e8e4e;}
+.rc.roi .n{color:#1f2a44;}
+.rc.net .n{color:#2f3e63;}
+.layers{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;}
+.layer{flex:1;min-width:140px;background:#fafbfc;border:1px solid #eef0f3;border-radius:10px;padding:10px 12px;}
+.layer .lt{font-weight:700;font-size:13px;color:#c0392b;}
+.layer .ld{font-size:12px;color:#344056;margin-top:4px;}
+.note{font-size:12px;color:#344056;background:#eaf2fb;border-left:3px solid #2f3e63;padding:8px 11px;border-radius:6px;margin:10px 0;}
+.btn{background:#c0392b;color:#fff;border:0;padding:9px 18px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600;}
+.btn2{background:#1e8e4e;color:#fff;border:0;padding:8px 14px;border-radius:8px;font-size:12px;cursor:pointer;}
+.btn3{background:#1f2a44;color:#fff;border:0;padding:8px 14px;border-radius:8px;font-size:12px;cursor:pointer;}
+.speech{width:100%;min-height:120px;border:1px solid #d6dbe2;border-radius:9px;padding:11px 13px;font-size:13px;line-height:1.7;color:#1d2129;resize:vertical;font-family:inherit;}
+.inst{font-size:11px;color:#8a94a6;margin-top:6px;}
+.bcard{background:#fafbfc;border:1px solid #eef0f3;border-radius:10px;padding:12px 14px;margin:9px 0;}
+.bcard .bn{display:inline-block;font-size:11px;background:#1f2a44;color:#fff;padding:2px 9px;border-radius:11px;margin-bottom:5px;}
+.bcard .bq{font-weight:700;font-size:13px;}
+.bcard .ba{font-size:12.5px;color:#344056;margin-top:4px;}
+.bcard .aw{font-size:12.5px;color:#1e8e4e;margin-top:5px;}
+.bcard .warn{font-size:12px;color:#c0392b;margin-top:4px;}
+.red{background:#fdecea;border:1px solid #f5c6c0;border-radius:10px;padding:12px 14px;margin:9px 0;}
+.red .rt{font-weight:700;font-size:13px;color:#c0392b;}
+.red .rd{font-size:12.5px;color:#344056;margin-top:4px;}
+.saved{font-size:12px;color:#1e8e4e;margin-top:8px;display:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="bg">
+    <div class="bh"><h1>经营账本体检 · 漏钱表</h1>
+    <p>FDE 上岗系统的 Day-0：没这张表，别打电话、别写方案、别提"AI 上岗"。所有数字标"估算"，绝不冒充真实数据 · 全部本地自动保存</p></div>
+    <div class="bb">
+      <div class="nav">
+        <button data-t="leak" class="on">💰 漏钱表</button>
+        <button data-t="speech">🗣 对客话术</button>
+        <button data-t="back">🧱 三大机构底气</button>
+        <button data-t="red">⚠️ 红线</button>
+      </div>
+
+      <!-- 漏钱表 -->
+      <div class="sec on" id="leak">
+        <h2>第一步：把你店里正在漏的钱算清楚</h2>
+        <p class="tip">老板只买"别让我店里的钱漏了"，不买"营销/数字员工/AI 上岗"。这张表就是把虚方法压成实数字。填估算值即可，格子都标了<span class="est">估算</span>，标注清楚就不是编造。</p>
+
+        <div class="field"><label>老板称呼（用于话术）</label><input id="boss" value="X" style="width:90px"><span class="u">姐</span></div>
+        <div class="field"><label>在册老客数<span class="est">估算</span></label><input id="old" type="number" value="300"><span class="u">人</span></div>
+        <div class="field"><label>年流失率<span class="est">估算</span></label><input id="churn" type="number" value="30"><span class="u">%</span></div>
+        <div class="field"><label>年人均消费<span class="est">估算</span></label><input id="arpu" type="number" value="1500"><span class="u">元</span></div>
+        <div class="field"><label>能捡回的比例<span class="est">估算</span></label><input id="recall" type="number" value="20"><span class="u">%</span></div>
+        <div class="field"><label>上岗包报价（L2）</label><input id="price" type="number" value="6800"><span class="u">元</span></div>
+
+        <div class="cards">
+          <div class="rc leak"><div class="t">一年从指缝漏掉</div><div class="n" id="oLeak">¥0</div></div>
+          <div class="rc get"><div class="t">捡回（估算）</div><div class="n" id="oGet">¥0</div></div>
+          <div class="rc roi"><div class="t">老板 ROI</div><div class="n" id="oRoi">0×</div></div>
+          <div class="rc net"><div class="t">老板净赚</div><div class="n" id="oNet">¥0</div></div>
+        </div>
+
+        <h2>这就是你卖的"立体营销"——但只对客说三层结果</h2>
+        <div class="layers">
+          <div class="layer"><div class="lt">层1 · 拉新</div><div class="ld">小红书/视频号发"上岗实录/老板的账"，钩新客加微信。</div></div>
+          <div class="layer"><div class="lt">层2 · 留存</div><div class="ld">企微私域沉淀，客户资料自动建档，不丢人。</div></div>
+          <div class="layer"><div class="lt">层3 · 唤醒</div><div class="ld">生日/驱虫/续费/活动，到点自动提醒召回——就是漏钱表里的"捡回"。</div></div>
+        </div>
+        <div class="note">"立体"= 新客进得来、老客留得住、睡着的能唤醒。这三层合起来就是你之前说的立体营销。但对客从头到尾讲"漏钱/捡钱"，方法词只留给你自己用。</div>
+
+        <button class="btn" id="saveBtn">💾 保存到本地</button>
+        <span class="saved" id="savedTip">已保存 ✓</span>
+      </div>
+
+      <!-- 对客话术 -->
+      <div class="sec" id="speech">
+        <h2>第二步：自动生成"对客一句话"</h2>
+        <p class="tip">这句话是你说服自己的证据，也是你见人时的底牌。注意：里面一个"立体营销 / 数字员工 / AI 上岗"都没有——只讲钱。</p>
+        <textarea class="speech" id="speechBox"></textarea>
+        <div class="inst">上面会根据左侧漏钱表实时生成，可手动改。改完点保存，下次打开还在。</div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn2" id="copyBtn">📋 复制话术</button>
+          <button class="btn3" id="genBtn">🔄 按当前数字重算</button>
+        </div>
+        <div class="note">验收标准：你看着这张表 + 这句话，心里冒出"我要是这老板，我愿意付 6800" = 你把自己说服了 = 可以拿去见人了。到这一步，三大机构的研究才从"虚"变"实"。</div>
+      </div>
+
+      <!-- 三大机构底气 -->
+      <div class="sec" id="back">
+        <h2>第三步：三大机构给你的底气（只当底气，不对客挂嘴边）</h2>
+        <p class="tip">麦肯锡 / 腾讯研究院 / 谷歌的公开研究，是让你自己"站得住"的弹药，不是对老板的卖点。老板只关心自己的钱。</p>
+
+        <div class="bcard">
+          <span class="bn">麦肯锡《2025 AI 现状》</span>
+          <div class="bq">88% 企业用 AI，但仅 ~39% 产生实质财务回报；小企业仅 29% 进入规模化。</div>
+          <div class="aw">你的底气：你不对老板说"AI 转型"，你说"大厂花几百万搞 AI，九成没赚回本，因为小店根本不需要那套——你只要把漏的钱捡回来"。用"普及高、兑现低"反衬你"只捡漏钱"的实在。</div>
+          <div class="warn">⚠️ 别对客说"麦肯锡说"。</div>
+        </div>
+
+        <div class="bcard">
+          <span class="bn">腾讯研究院 + 腾讯云《企业级智能体 2025》</span>
+          <div class="bq">行业把"能自主规划、调工具"的 AI 叫数字员工；按"任务复杂度×自主度"分四象限，当前绝大多数停在 L1–L2（被动执行/需人拍板）。</div>
+          <div class="aw">你的底气："数字员工"现在有了行业合规词，不是你自创。但你老实定位 L1–L2：一个只干"老客召回"一件事的 AI 员工，需要老板拍板。绝不说"全自动/全能"。</div>
+          <div class="warn">⚠️ 对客只说"帮你把谁该联系自动排好"，不搬"数字员工/智能体"。</div>
+        </div>
+
+        <div class="bcard">
+          <span class="bn">Google DeepMind 2025（多智能体研究）</span>
+          <div class="bq">多智能体在"需很多工具/复杂协调"的任务上反而更差；单智能体在某任务已达 ~45% 成功率时，再加 agent 会拉低效果。</div>
+          <div class="aw">你的底气：一次只给老板装"一个"AI 员工（比如只做老客召回），不堆"全套上岗"。小店经不起"全能专家"，也符合麦肯锡"rewire 一条流程"。</div>
+          <div class="warn">⚠️ 交付纪律：先跑通一个，再谈第二个。</div>
+        </div>
+      </div>
+
+      <!-- 红线 -->
+      <div class="sec" id="red">
+        <h2>第四步：四条红线（碰一条，信誉归零且不可撤回）</h2>
+
+        <div class="red"><div class="rt">① 不编造案例</div><div class="rd">白皮书/官网/话术里的客户案例，没有真实授权就改"演示/示意"或删。之前那 3 个编造案例是一次性信誉雷，排雷优先级高于一切新动作。</div></div>
+        <div class="red"><div class="rt">② 不把机构名当卖点</div><div class="rd">"麦肯锡/腾讯/谷歌说"只进你自己的底气库，绝不当对客话术。老板不关心机构，只关心自己的钱。</div></div>
+        <div class="red"><div class="rt">③ 估算必须标"估算"</div><div class="rd">漏钱表里每个数字都是估算或老板真实数据，绝不冒充行业平均值当成交付结果。你给老板的每个数，都得是他店里的真数算的。</div></div>
+        <div class="red"><div class="rt">④ 不承诺具体收益数字</div><div class="rd">改口说"帮你把 X 指标看清楚 / 帮你把该联系的人自动排好"。收益是估算，不是承诺。不碰税务擦边。</div></div>
+
+        <div class="note">这四条是 FDE 上岗系统能跑长久的根。没有信任，月托（L4 续费）就续不上，生意不持久。</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => '¥' + Math.round(n).toLocaleString('zh-CN');
+
+function calc(){
+  const old = +$('old').value || 0;
+  const churn = (+$('churn').value||0)/100;
+  const arpu = +$('arpu').value || 0;
+  const recall = (+$('recall').value||0)/100;
+  const price = +$('price').value || 0;
+  const leak = old*churn*arpu;
+  const get = leak*recall;
+  const roi = price>0 ? (get/price) : 0;
+  const net = get - price;
+  $('oLeak').textContent = fmt(leak);
+  $('oGet').textContent = fmt(get);
+  $('oRoi').textContent = roi.toFixed(1)+'×';
+  $('oNet').textContent = fmt(net);
+  genSpeech(old,leak,get,recall,price);
+}
+
+function genSpeech(old,leak,get,recall,price){
+  const boss = $('boss').value || 'X';
+  const txt =
+`${boss}姐，我帮你算了笔实在账：你店里在册 ${old} 个老客，按常见的流失看，一年大概漏掉 ${fmt(leak)}——就是那些该回来、没回来的。
+
+我先用个最便宜的法子，把"谁该联系、啥时候联系"自动排好，每天上午弹一条给你点一下就完事。捡回个 ${(recall*100).toFixed(0)}%，一年也就多 ${fmt(get)}。
+
+上岗包就收你 ${fmt(price)}，你等于白捡。先免费给你跑通一家店，行就续，不行当没这回事。`;
+  $('speechBox').value = txt;
+}
+
+// nav
+document.querySelectorAll('.nav button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.sec').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    $(b.dataset.t).classList.add('on');
+  };
+});
+
+// live
+['old','churn','arpu','recall','price','boss'].forEach(id=>{
+  $(id).addEventListener('input',()=>{calc();save();});
+});
+$('speechBox').addEventListener('input',save);
+
+// save/load
+function save(){
+  const d={boss:$('boss').value,old:$('old').value,churn:$('churn').value,arpu:$('arpu').value,recall:$('recall').value,price:$('price').value,speech:$('speechBox').value};
+  localStorage.setItem('fde_leak_v2',JSON.stringify(d));
+  const t=$('savedTip');t.style.display='inline';setTimeout(()=>t.style.display='none',1200);
+}
+function load(){
+  const s=localStorage.getItem('fde_leak_v2');
+  if(!s)return;
+  const d=JSON.parse(s);
+  ['boss','old','churn','arpu','recall','price'].forEach(k=>{if(d[k]!=null)$(k).value=d[k];});
+  if(d.speech)$('speechBox').value=d.speech;
+}
+$('saveBtn').onclick=()=>{save();};
+$('genBtn').onclick=()=>{const old=+$('old').value,leak=old*(+$('churn').value/100)*(+$('arpu').value),get=leak*(+$('recall').value/100),recall=(+$('recall').value/100),price=+$('price').value;genSpeech(old,leak,get,recall,price);save();};
+$('copyBtn').onclick=()=>{navigator.clipboard.writeText($('speechBox').value).then(()=>{const b=$('copyBtn');b.textContent='✓ 已复制';setTimeout(()=>b.textContent='📋 复制话术',1500);});};
+
+load();
+calc();
+</script>
+</body>
+</html>

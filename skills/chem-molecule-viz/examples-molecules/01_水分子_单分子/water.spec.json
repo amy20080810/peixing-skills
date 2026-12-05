@@ -1,0 +1,138 @@
+{
+  "title": "水分子 · 弯曲 V 形",
+  "subtitle": "H-O-H 104.5° · O-H 0.96 Å",
+  "units": "angstrom",
+  "palette": {
+    "name": "氧红 + 青珠白",
+    "oxygen": "#E8453C",
+    "hydrogen": "#BFE3F0",
+    "bond": "#9FB6C8",
+    "hbond": "#5FA3CE",
+    "background_top": "#F2F7FA",
+    "background_bottom": "#DCE9F1"
+  },
+  "ground": false,
+  "bounds": {
+    "min": [
+      -0.9590619907940896,
+      -0.7877285888330714,
+      -0.31
+    ],
+    "max": [
+      0.9590619907940896,
+      0.31,
+      0.31
+    ],
+    "center": [
+      0.0,
+      -0.2388642944165357,
+      0.0
+    ],
+    "radius": 1.122965678848327
+  },
+  "molecules": [
+    {
+      "index": 0,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    }
+  ],
+  "hbonds": [],
+  "hbond_style": "solid"
+}

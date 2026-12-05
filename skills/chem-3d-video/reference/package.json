@@ -1,0 +1,24 @@
+{
+  "name": "molreact",
+  "version": "1.0.0",
+  "private": true,
+  "description": "盐酸 + 氢氧化钠 中和反应 3D 分子仿真视频 (Remotion)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Neutralization out/neutralization.mp4",
+    "still": "remotion still Neutralization out/still.png"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.532",
+    "@remotion/media-utils": "4.0.532",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.532"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.0",
+    "@types/react-dom": "19.2.0",
+    "typescript": "5.9.3"
+  },
+  "type": "module"
+}

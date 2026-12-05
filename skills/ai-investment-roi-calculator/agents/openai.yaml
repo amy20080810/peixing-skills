@@ -1,0 +1,3 @@
+interface:
+  display_name: "AI 投入回报测算"
+  short_description: "用情景模型评估企业 AI 投入是否值得做"

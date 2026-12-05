@@ -1,0 +1,2592 @@
+{
+  "title": "冰 · 氢键网络",
+  "subtitle": "18 个分子 · 32 条氢键 · 排布为示意，不代表真实晶体结构",
+  "units": "angstrom",
+  "palette": {
+    "name": "氧红 + 青珠白",
+    "oxygen": "#E8453C",
+    "hydrogen": "#BFE3F0",
+    "bond": "#9FB6C8",
+    "hbond": "#5FA3CE",
+    "background_top": "#F2F7FA",
+    "background_bottom": "#DCE9F1"
+  },
+  "ground": true,
+  "bounds": {
+    "min": [
+      -0.6068810403752395,
+      -1.1593821686246064,
+      -0.31
+    ],
+    "max": [
+      6.931209372888665,
+      4.634065589560868,
+      0.31
+    ],
+    "center": [
+      3.1621641662567126,
+      1.7373417104681308,
+      0.0
+    ],
+    "radius": 4.479314470196375
+  },
+  "molecules": [
+    {
+      "index": 0,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        116.57979533993846
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            0.8652503172602275,
+            -0.41586282411520686,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            0.1859752339443912,
+            0.9418137885799553,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        1.05,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        54.305702612820696
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            1.05,
+            0.0,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            1.0844362385452753,
+            -0.9593821686246065,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            1.9702014372281589,
+            0.2735494743610934,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        2.1,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        234.33641029434736
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            2.1,
+            0.0,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            2.0650495854095725,
+            0.9593635747306425,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            1.1799453038066776,
+            -0.2740426171467004,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        3.1500000000000004,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        26.077063200315393
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            3.1500000000000004,
+            0.0,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            2.726561288844911,
+            -0.8615681388580457,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            4.090145746876194,
+            -0.19423175494909184,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        4.2,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        192.9175215504081
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            4.2,
+            0.0,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            4.80846664964871,
+            0.7425418077558152,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            3.3287620187330766,
+            0.403167930269678,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        5.25,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        131.64801008853078
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            5.25,
+            0.0,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            6.193611801439757,
+            -0.17662606881096687,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            5.184738585078294,
+            0.9577791748218463,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        0.525,
+        1.74,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        20.879612918894452
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            0.525,
+            1.74,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            0.025254325850400106,
+            0.9203328351283299,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            1.4436851554856873,
+            1.4614006728467595,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        1.5750000000000002,
+        1.74,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        182.67686394819128
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            1.5750000000000002,
+            1.74,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            2.3057849697872594,
+            2.3625378124524117,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            0.7893175421297899,
+            2.291636724117444,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        2.625,
+        1.74,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        13.498437039114556
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            2.625,
+            1.74,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            2.0240930435764213,
+            0.9913272879810888,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            3.500280805742265,
+            1.3456860247224667,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        3.6750000000000003,
+        1.74,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        156.1124461184589
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            3.6750000000000003,
+            1.74,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            4.60703877874178,
+            1.9700080757745955,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            3.2189543509706535,
+            2.5847617214347496,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        4.7250000000000005,
+        1.74,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        25.147952486862817
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            4.7250000000000005,
+            1.74,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            4.287646349327927,
+            0.8854113362302249,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            5.661872607151087,
+            1.5305490081906363,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        5.775,
+        1.74,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        32.65668480379142
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            5.775,
+            1.74,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            5.4530720103410655,
+            0.8355872792390873,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            6.731209372888665,
+            1.6547730371310398,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        0.0,
+        3.48,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        152.82690809130503
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            0.0,
+            3.48,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            0.9436890309118686,
+            3.6562129760733253,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            -0.4068810403752395,
+            4.349510102864344,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        1.05,
+        3.48,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        297.6667648819337
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            1.05,
+            3.48,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            0.1770164401183092,
+            3.8793741405953694,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            0.8819244954171965,
+            2.5348277274701525,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        2.1,
+        3.48,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        44.568706013872415
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            2.1,
+            3.48,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            1.9716838650527937,
+            2.5286141847219867,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            3.0532097265389426,
+            3.59397902101507,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        3.1500000000000004,
+        3.48,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        80.36602725852524
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            3.1500000000000004,
+            3.48,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            3.6024082740026815,
+            2.6332847269513113,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            3.856471408195139,
+            4.129998576462116,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        4.2,
+        3.48,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        225.87596006601214
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            4.2,
+            3.48,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            4.306577909605478,
+            4.434065589560868,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            3.2496386732615643,
+            3.3443042055185215,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "name": "water",
+      "meta": {
+        "angle": 104.5,
+        "bond_length": 0.96,
+        "formula": "H₂O",
+        "description": "水分子 · 弯曲V 形 · 键角 104.5°"
+      },
+      "position": [
+        5.25,
+        3.48,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        341.17521928452203
+      ],
+      "atoms": [
+        {
+          "index": 0,
+          "el": "O",
+          "label": "O",
+          "name_cn": "氧",
+          "local": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "world": [
+            5.25,
+            3.48,
+            0.0
+          ],
+          "radius": 0.31,
+          "covalent_radius": 0.66,
+          "color": "#E8453C"
+        },
+        {
+          "index": 1,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            -0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            4.341895015833929,
+            3.16863953730003,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        },
+        {
+          "index": 2,
+          "el": "H",
+          "label": "H",
+          "name_cn": "氢",
+          "local": [
+            0.7590619907940895,
+            -0.5877285888330713,
+            0.0
+          ],
+          "world": [
+            5.778814226887371,
+            2.67877873627723,
+            0.0
+          ],
+          "radius": 0.2,
+          "covalent_radius": 0.31,
+          "color": "#BFE3F0"
+        }
+      ],
+      "bonds": [
+        {
+          "index": 0,
+          "from": 0,
+          "to": 1,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        },
+        {
+          "index": 1,
+          "from": 0,
+          "to": 2,
+          "from_el": "O",
+          "to_el": "H",
+          "length": 0.96,
+          "radius": 0.1,
+          "color": "#9FB6C8"
+        }
+      ]
+    }
+  ],
+  "hbonds": [
+    {
+      "index": 0,
+      "from_mol": 8,
+      "from_atom": 1,
+      "to_mol": 9,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        2.0240930435764213,
+        0.9913272879810888,
+        0.0
+      ],
+      "to": [
+        3.6750000000000003,
+        1.74,
+        0.0
+      ],
+      "length": 1.8127340148211255,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 1,
+      "from_mol": 4,
+      "from_atom": 1,
+      "to_mol": 3,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        4.80846664964871,
+        0.7425418077558152,
+        0.0
+      ],
+      "to": [
+        3.1500000000000004,
+        0.0,
+        0.0
+      ],
+      "length": 1.8171075819175622,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 2,
+      "from_mol": 9,
+      "from_atom": 2,
+      "to_mol": 7,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        3.2189543509706535,
+        2.5847617214347496,
+        0.0
+      ],
+      "to": [
+        1.5750000000000002,
+        1.74,
+        0.0
+      ],
+      "length": 1.8482987513053033,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 3,
+      "from_mol": 15,
+      "from_atom": 1,
+      "to_mol": 17,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        3.6024082740026815,
+        2.6332847269513113,
+        0.0
+      ],
+      "to": [
+        5.25,
+        3.48,
+        0.0
+      ],
+      "length": 1.8524268539374877,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 4,
+      "from_mol": 10,
+      "from_atom": 1,
+      "to_mol": 8,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        4.287646349327927,
+        0.8854113362302249,
+        0.0
+      ],
+      "to": [
+        2.625,
+        1.74,
+        0.0
+      ],
+      "length": 1.869415595093101,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 5,
+      "from_mol": 15,
+      "from_atom": 2,
+      "to_mol": 14,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        3.856471408195139,
+        4.129998576462116,
+        0.0
+      ],
+      "to": [
+        2.1,
+        3.48,
+        0.0
+      ],
+      "length": 1.8728827932387524,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 6,
+      "from_mol": 14,
+      "from_atom": 1,
+      "to_mol": 9,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        1.9716838650527937,
+        2.5286141847219867,
+        0.0
+      ],
+      "to": [
+        3.6750000000000003,
+        1.74,
+        0.0
+      ],
+      "length": 1.8770184303613575,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 7,
+      "from_mol": 3,
+      "from_atom": 1,
+      "to_mol": 1,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        2.726561288844911,
+        -0.8615681388580457,
+        0.0
+      ],
+      "to": [
+        1.05,
+        0.0,
+        0.0
+      ],
+      "length": 1.8849820723679642,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 8,
+      "from_mol": 7,
+      "from_atom": 1,
+      "to_mol": 6,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        2.3057849697872594,
+        2.3625378124524117,
+        0.0
+      ],
+      "to": [
+        0.525,
+        1.74,
+        0.0
+      ],
+      "length": 1.8864645336059847,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 9,
+      "from_mol": 14,
+      "from_atom": 2,
+      "to_mol": 8,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        3.0532097265389426,
+        3.59397902101507,
+        0.0
+      ],
+      "to": [
+        2.625,
+        1.74,
+        0.0
+      ],
+      "length": 1.9027878968152372,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 10,
+      "from_mol": 4,
+      "from_atom": 2,
+      "to_mol": 10,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        3.3287620187330766,
+        0.403167930269678,
+        0.0
+      ],
+      "to": [
+        4.7250000000000005,
+        1.74,
+        0.0
+      ],
+      "length": 1.9330288365649881,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 11,
+      "from_mol": 8,
+      "from_atom": 2,
+      "to_mol": 2,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        3.500280805742265,
+        1.3456860247224667,
+        0.0
+      ],
+      "to": [
+        2.1,
+        0.0,
+        0.0
+      ],
+      "length": 1.9420754908251023,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 12,
+      "from_mol": 12,
+      "from_atom": 1,
+      "to_mol": 6,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        0.9436890309118686,
+        3.6562129760733253,
+        0.0
+      ],
+      "to": [
+        0.525,
+        1.74,
+        0.0
+      ],
+      "length": 1.9614210854066267,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 13,
+      "from_mol": 5,
+      "from_atom": 1,
+      "to_mol": 11,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        6.193611801439757,
+        -0.17662606881096687,
+        0.0
+      ],
+      "to": [
+        5.775,
+        1.74,
+        0.0
+      ],
+      "length": 1.9618081781740078,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 14,
+      "from_mol": 13,
+      "from_atom": 1,
+      "to_mol": 14,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        0.1770164401183092,
+        3.8793741405953694,
+        0.0
+      ],
+      "to": [
+        2.1,
+        3.48,
+        0.0
+      ],
+      "length": 1.9640176872298147,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 15,
+      "from_mol": 2,
+      "from_atom": 2,
+      "to_mol": 3,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        1.1799453038066776,
+        -0.2740426171467004,
+        0.0
+      ],
+      "to": [
+        3.1500000000000004,
+        0.0,
+        0.0
+      ],
+      "length": 1.9890235951355575,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 16,
+      "from_mol": 1,
+      "from_atom": 2,
+      "to_mol": 0,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        1.9702014372281589,
+        0.2735494743610934,
+        0.0
+      ],
+      "to": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "length": 1.9891010578095658,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 17,
+      "from_mol": 10,
+      "from_atom": 2,
+      "to_mol": 17,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        5.661872607151087,
+        1.5305490081906363,
+        0.0
+      ],
+      "to": [
+        5.25,
+        3.48,
+        0.0
+      ],
+      "length": 1.9924854363301996,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 18,
+      "from_mol": 3,
+      "from_atom": 2,
+      "to_mol": 2,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        4.090145746876194,
+        -0.19423175494909184,
+        0.0
+      ],
+      "to": [
+        2.1,
+        0.0,
+        0.0
+      ],
+      "length": 1.9996014774049375,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 19,
+      "from_mol": 11,
+      "from_atom": 2,
+      "to_mol": 10,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        6.731209372888665,
+        1.6547730371310398,
+        0.0
+      ],
+      "to": [
+        4.7250000000000005,
+        1.74,
+        0.0
+      ],
+      "length": 2.0080188452965757,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 20,
+      "from_mol": 9,
+      "from_atom": 1,
+      "to_mol": 4,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        4.60703877874178,
+        1.9700080757745955,
+        0.0
+      ],
+      "to": [
+        4.2,
+        0.0,
+        0.0
+      ],
+      "length": 2.0116193442141888,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 21,
+      "from_mol": 17,
+      "from_atom": 1,
+      "to_mol": 11,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        4.341895015833929,
+        3.16863953730003,
+        0.0
+      ],
+      "to": [
+        5.775,
+        1.74,
+        0.0
+      ],
+      "length": 2.0235614206587553,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 22,
+      "from_mol": 6,
+      "from_atom": 2,
+      "to_mol": 0,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        1.4436851554856873,
+        1.4614006728467595,
+        0.0
+      ],
+      "to": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "length": 2.0542440835418496,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 23,
+      "from_mol": 16,
+      "from_atom": 2,
+      "to_mol": 13,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        3.2496386732615643,
+        3.3443042055185215,
+        0.0
+      ],
+      "to": [
+        1.05,
+        3.48,
+        0.0
+      ],
+      "length": 2.2038202380293757,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 24,
+      "from_mol": 0,
+      "from_atom": 1,
+      "to_mol": 7,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        0.8652503172602275,
+        -0.41586282411520686,
+        0.0
+      ],
+      "to": [
+        1.5750000000000002,
+        1.74,
+        0.0
+      ],
+      "length": 2.269689214088837,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 25,
+      "from_mol": 7,
+      "from_atom": 2,
+      "to_mol": 1,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        0.7893175421297899,
+        2.291636724117444,
+        0.0
+      ],
+      "to": [
+        1.05,
+        0.0,
+        0.0
+      ],
+      "length": 2.3064158816581593,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 26,
+      "from_mol": 2,
+      "from_atom": 1,
+      "to_mol": 4,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        2.0650495854095725,
+        0.9593635747306425,
+        0.0
+      ],
+      "to": [
+        4.2,
+        0.0,
+        0.0
+      ],
+      "length": 2.3405964498989986,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 27,
+      "from_mol": 13,
+      "from_atom": 2,
+      "to_mol": 15,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        0.8819244954171965,
+        2.5348277274701525,
+        0.0
+      ],
+      "to": [
+        3.1500000000000004,
+        3.48,
+        0.0
+      ],
+      "length": 2.457135958641234,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 28,
+      "from_mol": 0,
+      "from_atom": 2,
+      "to_mol": 12,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        0.1859752339443912,
+        0.9418137885799553,
+        0.0
+      ],
+      "to": [
+        0.0,
+        3.48,
+        0.0
+      ],
+      "length": 2.544990379448125,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 29,
+      "from_mol": 6,
+      "from_atom": 1,
+      "to_mol": 12,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        0.025254325850400106,
+        0.9203328351283299,
+        0.0
+      ],
+      "to": [
+        0.0,
+        3.48,
+        0.0
+      ],
+      "length": 2.559791744633991,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 30,
+      "from_mol": 5,
+      "from_atom": 2,
+      "to_mol": 16,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        5.184738585078294,
+        0.9577791748218463,
+        0.0
+      ],
+      "to": [
+        4.2,
+        3.48,
+        0.0
+      ],
+      "length": 2.7076388185842597,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    },
+    {
+      "index": 31,
+      "from_mol": 17,
+      "from_atom": 2,
+      "to_mol": 5,
+      "to_atom": 0,
+      "from_el": "H",
+      "to_el": "O",
+      "from": [
+        5.778814226887371,
+        2.67877873627723,
+        0.0
+      ],
+      "to": [
+        5.25,
+        0.0,
+        0.0
+      ],
+      "length": 2.730476149774893,
+      "style": "dashed",
+      "color": "#5FA3CE",
+      "radius": 0.062
+    }
+  ],
+  "hbond_style": "dashed"
+}

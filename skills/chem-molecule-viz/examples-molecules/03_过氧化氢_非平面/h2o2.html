@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>过氧化氢 · 非平面</title>
+<style>
+  :root {
+    --oxygen:#E8453C; --hydrogen:#BFE3F0; --bond:#9FB6C8;
+    --bg1:#F2F7FA; --bg2:#DCE9F1; --ink:#17303B; --ink2:#5A7684;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+    background:linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 100%);
+    color:var(--ink); min-height:100vh; display:flex; flex-direction:column;
+  }
+  header {
+    padding:20px 26px 14px; border-bottom:1px solid rgba(232,69,60,.14);
+    background:rgba(255,255,255,.5); backdrop-filter:blur(14px);
+  }
+  h1 { font-size:19px; font-weight:600; letter-spacing:.3px; }
+  .sub { margin-top:5px; font-size:13px; color:var(--ink2); }
+  .chips { margin-top:11px; display:flex; gap:8px; flex-wrap:wrap; }
+  .chip {
+    display:inline-flex; align-items:center; gap:6px; font-size:11.5px;
+    background:rgba(255,255,255,.75); border:1px solid rgba(232,69,60,.2);
+    border-radius:999px; padding:5px 12px;
+  }
+  .dot { width:12px; height:12px; border-radius:50%; border:1px solid rgba(0,0,0,.1); }
+  #stage { position:relative; flex:1; min-height:min(62vh,560px); }
+  #stage canvas { display:block; width:100%; height:100%; }
+  #tip {
+    position:absolute; left:14px; top:14px; font-size:12px; color:var(--ink);
+    background:rgba(255,255,255,.86); border:1px solid rgba(232,69,60,.2);
+    border-radius:10px; padding:8px 12px; pointer-events:none;
+    opacity:0; transition:opacity .15s; max-width:280px; line-height:1.65;
+  }
+  #tip b { color:var(--oxygen); }
+  #hint {
+    position:absolute; right:14px; bottom:12px; font-size:11.5px; color:var(--ink2);
+    background:rgba(255,255,255,.72); border-radius:999px; padding:6px 13px;
+    pointer-events:none;
+  }
+  .bar {
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    padding:13px 26px 18px; border-top:1px solid rgba(232,69,60,.14);
+    background:rgba(255,255,255,.5); backdrop-filter:blur(14px);
+  }
+  button {
+    font-family:inherit; font-size:12.5px; color:var(--ink); cursor:pointer;
+    background:rgba(255,255,255,.8); border:1px solid rgba(232,69,60,.28);
+    border-radius:10px; padding:8px 14px; transition:.16s;
+  }
+  button:hover { background:#fff; box-shadow:0 3px 12px rgba(232,69,60,.16); }
+  button.on { background:linear-gradient(135deg,var(--oxygen),#F0705F); color:#fff;
+    border-color:transparent; font-weight:600; }
+  .sp { flex:1; }
+  .note { font-size:11.5px; color:var(--ink2); }
+  code { background:rgba(232,69,60,.1); padding:2px 6px; border-radius:5px; font-size:11.5px; }
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<header>
+  <h1>过氧化氢 · 非平面</h1>
+  <div class="sub">H-O-O 94.8° · H-O-O-H 二面角 111.5°</div>
+  <div class="chips">
+    <span class="chip"><span class="dot" style="background:#E8453C"></span>氧 O · 氧红 #E8453C</span>
+    <span class="chip"><span class="dot" style="background:#BFE3F0"></span>氢 H · 青珠白 #BFE3F0</span>
+    <span class="chip"><span class="dot" style="background:#9FB6C8"></span>共价键 #9FB6C8</span>
+    <span class="chip">单分子 · H₂O₂</span>
+  </div>
+</header>
+
+<div id="stage">
+  <div id="tip"></div>
+  <div id="hint">拖拽旋转 · 滚轮缩放 · 悬停查看原子 · 点击聚焦</div>
+</div>
+
+<div class="bar">
+  <button id="vFront">正面</button>
+  <button id="vTop">俯视</button>
+  <button id="vSide">侧视</button>
+  <button id="vIso" class="on">等轴</button>
+  <button id="vBond">沿键轴</button>
+  <button id="vib">分子振动</button>
+  <button id="spin">自动旋转</button>
+  <label class="note" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px">
+    <input type="file" id="aud" accept="audio/*" style="display:none">
+    <button id="audioBtn">音频驱动</button>
+  </label>
+  <button id="shot">导出 PNG</button>
+  <span class="sp"></span>
+  <span class="note">模型 <code>h2o2.glb</code> · 数据 <code>h2o2.spec.json</code></span>
+</div>
+
+<script type="module">
+import { ChemViewer } from './chem-viewer.js';
+
+const stage = document.getElementById('stage');
+const tip = document.getElementById('tip');
+const NAME = "h2o2";
+
+const v = new ChemViewer({
+  container: stage,
+  onHover(d) {
+    if (!d) { tip.style.opacity = 0; return; }
+    const a = d.atom;
+    tip.innerHTML = `<b>${a.name_cn} ${a.label}</b> (${a.el})<br>` +
+      `位置 ${a.world.map(v=>v.toFixed(2)).join(', ')} Å<br>` +
+      `半径 ${a.radius.toFixed(2)} Å`;
+    tip.style.opacity = 1;
+  }
+});
+
+await v.load(NAME + '.spec.json', NAME + '.glb');
+
+// 暴露实例, 便于在浏览器控制台调试(改相机/查场景图)
+window.__cv = v;
+
+// 视角
+const views = { front:'front', top:'top', side:'side', iso:'iso', bond:'bond' };
+for (const [btn, key] of Object.entries(views)) {
+  const el = document.getElementById('v' + btn[0].toUpperCase() + btn.slice(1));
+  if (el) el.onclick = () => {
+    v.setView(key);
+    Object.values(views).forEach(()=>{});
+    document.querySelectorAll('.bar button[id^=v]').forEach(b=>b.classList.remove('on'));
+    el.classList.add('on');
+  };
+}
+
+// 振动
+let vibOn = false;
+document.getElementById('vib').onclick = function() {
+  vibOn = !vibOn; v.setVibration(vibOn, 1.0, 0.035); this.classList.toggle('on', vibOn);
+};
+
+// 自动旋转
+let spinOn = true;
+const ctl = v.controls;
+ctl.autoRotate = true; ctl.autoRotateSpeed = 0.9;
+document.getElementById('spin').onclick = function() {
+  spinOn = !spinOn; ctl.autoRotate = spinOn; this.classList.toggle('on', spinOn);
+};
+
+// 音频驱动
+let audioNode = null;
+document.getElementById('audioBtn').onclick = function() {
+  if (audioNode) { audioNode.pause(); audioNode = null; this.classList.remove('on'); return; }
+  document.getElementById('aud').click();
+};
+document.getElementById('aud').onchange = function(e) {
+  const f = e.target.files[0]; if (!f) return;
+  audioNode = new Audio(URL.createObjectURL(f));
+  audioNode.loop = true; audioNode.play();
+  v.attachAudio(audioNode); v.setVibration(true, 1.0, 0.02);
+  this.classList; document.getElementById('audioBtn').classList.add('on');
+  document.getElementById('vib').classList.add('on');
+};
+
+// 截图
+document.getElementById('shot').onclick = () => {
+  const a = document.createElement('a');
+  a.href = v.snapshot(); a.download = NAME + '.png'; a.click();
+};
+</script>
+</body>
+</html>

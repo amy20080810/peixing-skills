@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FDE 最后一公里 · 低代码实操深度手册（阿宝姐方法）</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#eef1f5;color:#1d2129;line-height:1.6;padding:18px;}
+  .wrap{max-width:960px;margin:0 auto;}
+  .bg{background:#fff;border-radius:12px;box-shadow:0 3px 14px rgba(0,0,0,.07);margin-bottom:16px;overflow:hidden;}
+  .bh{background:linear-gradient(135deg,#1f2a44,#2f3e63);color:#fff;padding:18px 22px;}
+  .bh h1{font-size:20px;}.bh p{font-size:12px;opacity:.85;margin-top:4px;}
+  .bb{padding:16px 22px 22px;}
+  h2{font-size:16px;color:#c0392b;margin:18px 0 10px;border-left:4px solid #c0392b;padding-left:10px;}
+  h3{font-size:13.5px;color:#1f2a44;margin:12px 0 6px;}
+  p,li{font-size:13px;color:#344056;}
+  .tree{background:#fafbfc;border:1px solid #eef0f3;border-radius:10px;padding:12px 16px;font-size:13px;}
+  .tree .root{font-weight:800;color:#c0392b;}
+  .tree ul{margin:6px 0 6px 18px;}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px;}
+  th,td{border:1px solid #e6e9ee;padding:7px 9px;text-align:left;vertical-align:top;}
+  th{background:#f6f8fa;color:#344056;font-weight:700;}
+  .gantt{margin:12px 0;}
+  .gbar{display:flex;align-items:center;font-size:12px;margin:6px 0;}
+  .gbar .lab{width:130px;color:#344056;}
+  .gbar .track{flex:1;background:#eef0f3;border-radius:6px;height:22px;position:relative;overflow:hidden;}
+  .gbar .fill{position:absolute;top:0;height:100%;background:#c0392b;border-radius:6px;}
+  .step{background:#fafbfc;border:1px solid #eef0f3;border-radius:10px;padding:12px 15px;margin:10px 0;}
+  .step .n{display:inline-block;background:#c0392b;color:#fff;border-radius:6px;padding:1px 9px;font-size:12px;font-weight:700;margin-right:6px;}
+  .step .act{font-size:12.5px;color:#344056;margin-top:6px;}
+  .step .tool{font-size:12px;color:#1e8e4e;font-weight:700;margin-top:4px;}
+  .step code{background:#fdecea;color:#c0392b;padding:1px 5px;border-radius:4px;font-size:12px;}
+  .board{width:100%;border-collapse:collapse;font-size:12px;}
+  .board th,.board td{border:1px solid #e6e9ee;padding:6px 7px;text-align:center;}
+  .board th{background:#f6f8fa;}
+  .cell{cursor:pointer;border-radius:5px;font-weight:700;}
+  .s0{background:#f0f2f5;color:#8a94a6;}.s1{background:#fdf3e0;color:#b9770e;}.s2{background:#e8f7ee;color:#1e8e4e;}
+  .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0;}
+  .kpi .i{background:#fafbfc;border:1px solid #eef0f3;border-radius:8px;padding:10px 12px;}
+  .kpi .k{font-size:11px;color:#8a94a6;}.kpi .v{font-size:15px;font-weight:800;color:#c0392b;margin-top:2px;}
+  pre{background:#1f2a44;color:#e6ecf5;padding:12px 14px;border-radius:8px;font-size:11.5px;overflow:auto;white-space:pre-wrap;line-height:1.5;}
+  .note{background:#fdf0ee;color:#a93226;font-size:12px;padding:9px 13px;border-radius:8px;margin:10px 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="bg">
+    <div class="bh"><h1>FDE 最后一公里 · 低代码实操深度手册</h1>
+    <p>用阿宝姐「双层结构化思维」梳理：决策层五步（定目标→issue tree→决策矩阵→甘特图→复盘）+ 评判层（进→退→进→退→进）· 不写一行代码，打通 AI 上岗</p></div>
+    <div class="bb">
+      <div class="note"><b>评判层·进：</b>这版不科普，直接给你「能上手的最低代码动作」——每一步点哪个按钮、填什么、用哪个工具，照做就能给一个宠物店装上 AI 员工。</div>
+
+      <h2>① 定目标（决策层第 1 步）</h2>
+      <p><b>模糊目标：</b>让中小老板用上 AI。<br><b>拍实目标：</b>一个零技术基础的中小老板，<b>不写一行代码</b>，7 天内用上「专属 AI 员工」，并能在看板上看到经营结果（省时 / 挽回流失）。FDE 对<b>毛利率、续约率、回款率</b>负责。</p>
+
+      <h2>② 差距分析 · Issue Tree 拆到根（决策层第 2 步）</h2>
+      <div class="tree">
+        <div class="root">为什么 AI 在中小企业「落不了地」？（最后一公里堵点）</div>
+        <ul>
+          <li><b>不会部署</b>：老板不懂技术，没有低代码路径 → 根因：缺「把模型变成上岗」的标准动作</li>
+          <li><b>不懂业务</b>：AI 没读过他家价目/会员/常客 → 根因：知识库是空的</li>
+          <li><b>不进工作流</b>：AI 在另一个网站，老板不用 → 根因：没接进他日常用的入口（企微/小程序）</li>
+          <li><b>不管结果</b>：上线即结束，无验收 → 根因：缺交付看板与验收单</li>
+          <li><b>不持续</b>：三个月后失效 → 根因：缺月托（知识库巡检+看板推送）</li>
+        </ul>
+        <div style="margin-top:6px;color:#c0392b;font-weight:700;">→ 拆到根：FDE 的本质 = 把「模型」翻译成「上岗」的 6 个标准动作。这就是六阶段流水线的由来。</div>
+      </div>
+
+      <h2>③ 决策矩阵 · 低代码工具选型（决策层第 3 步）</h2>
+      <table>
+        <tr><th>工具</th><th>上手</th><th>私有化/数据</th><th>费用</th><th>RAG能力</th><th>适合客户</th></tr>
+        <tr><td><b>扣子 Coze</b></td><td>⭐极简</td><td>云端/可企微发布</td><td>免费起</td><td>强</td><td>多数中小企首选</td></tr>
+        <tr><td><b>Dify</b></td><td>⭐⭐中等</td><td>可私有部署</td><td>开源免费</td><td>很强</td><td>重数据合规/想自托管</td></tr>
+        <tr><td><b>企微侧边栏/群机器人</b></td><td>⭐⭐</td><td>在企微内</td><td>低</td><td>依赖上方</td><td>本来就用企微管客户</td></tr>
+        <tr><td><b>飞书多维表格</b></td><td>⭐⭐</td><td>云端</td><td>低</td><td>中</td><td>做交付看板/数据汇总</td></tr>
+        <tr><td><b>微信小程序</b></td><td>⭐⭐⭐</td><td>需开发账号</td><td>中</td><td>依赖后端</td><td>已有小程序的连锁店</td></tr>
+      </table>
+      <p><b>决策结论：</b>宠物店/单店 → <b>扣子(Coze) 建 Bot + 知识库 + 发布到企微</b>；数据敏感/要自托管 → Dify；看板 → 飞书多维表格。一人公司全用云端低代码，零服务器。</p>
+
+      <h2>④ 甘特图 · 六阶段排期（决策层第 4 步）</h2>
+      <div class="gantt">
+        <div class="gbar"><div class="lab">① 导入知识库</div><div class="track"><div class="fill" style="left:0%;width:8%"></div></div></div>
+        <div class="gbar"><div class="lab">② 点对点调研</div><div class="track"><div class="fill" style="left:8%;width:14%"></div></div></div>
+        <div class="gbar"><div class="lab">③ 架构设计</div><div class="track"><div class="fill" style="left:22%;width:14%"></div></div></div>
+        <div class="gbar"><div class="lab">④ 生成5 Skill</div><div class="track"><div class="fill" style="left:36%;width:28%"></div></div></div>
+        <div class="gbar"><div class="lab">⑤ 部署+陪跑</div><div class="track"><div class="fill" style="left:64%;width:20%"></div></div></div>
+        <div class="gbar"><div class="lab">⑥ 验收+月托</div><div class="track"><div class="fill" style="left:84%;width:16%"></div></div></div>
+      </div>
+      <p style="font-size:12px;color:#8a94a6">总工时 ≈ 5–6h，排期 5–7 天（含 3 天陪跑）。陪跑不占你全天，是「每日 15 分钟代发+答疑」。</p>
+
+      <h2>⑤ 低代码实操 SOP（决策层落地 · 傻瓜级）</h2>
+
+      <div class="step"><span class="n">①</span><b>导入知识库（0.5h）</b>
+        <div class="act">打开 <code>Coze</code> → 创建 Bot → 左侧「知识库」→「上传」→ 选 <code>宠物店知识库导入模板.csv</code>（本手册配套）→ 开启「自动切分」。等 1 分钟索引完成。</div>
+        <div class="tool">工具：Coze 知识库 ｜ 交付物：知识库 v1（已索引）</div></div>
+
+      <div class="step"><span class="n">②</span><b>点对点调研（1h）</b>
+        <div class="act">用 <code>腾讯文档</code> 建 5 题问卷（复购率？会员流失？客单？损耗？最烦的重复活？）→ 发老板填 → 按「出现频次×金额」排痛点优先级，让老板在文档里**打勾确认**。</div>
+        <div class="tool">工具：腾讯文档 ｜ 交付物：痛点清单（老板已确认）</div></div>
+
+      <div class="step"><span class="n">③</span><b>架构设计（1h）</b>
+        <div class="act">在文档画一张「前中后台」：前=获客（朋友圈/社群）、中=转化（客服接待）、后=复购（会员唤醒/数据看板）。告诉老板：「AI 在这 3 个环节替你干」。</div>
+        <div class="tool">工具：腾讯文档/画图 ｜ 交付物：一页架构图（老板看懂）</div></div>
+
+      <div class="step"><span class="n">④</span><b>生成 5 个 Skill（2h）</b>
+        <div class="act">在 Coze 里做 5 个 Bot/工作流：<br>· <b>客服售后代班</b>：绑定知识库，自动答价目/会员/常见病<br>· <b>营销拓客</b>：输「写一条周末洗护促销朋友圈」→ 出文案<br>· <b>采购询价</b>：列「下月主粮库存预警」<br>· <b>推广宣传</b>：把活动文案转成社群话术<br>· <b>运营数据看板</b>：用「飞书多维表格」拉复购/流失，每周一推老板</div>
+        <div class="tool">工具：Coze + 飞书多维表格 ｜ 交付物：5 个可用 Skill</div></div>
+
+      <div class="step"><span class="n">⑤</span><b>部署 + 陪跑（1h+）</b>
+        <div class="act">Coze Bot →「发布」→ 选「企业微信」/「服务号」→ 老板在企微里直接 @Bot。前 3 天你每日代发 1 条让老板看见效果，把结果做成「老板只看不写」。</div>
+        <div class="tool">工具：企微/公众号 ｜ 交付物：上线 + 3 天陪跑记录</div></div>
+
+      <div class="step"><span class="n">⑥</span><b>验收 + 月托（0.5h）</b>
+        <div class="act">出验收单（6 阶段勾选 + 老板签字）→ 收验收款 50% → 转月托（¥980–1980/月）：每周知识库巡检 1 次 + 数据看板周一推送。</div>
+        <div class="tool">工具：验收单模板 ｜ 交付物：回款 100% + 月托合同</div></div>
+
+      <div class="note"><b>评判层·退：</b>别一上来堆 5 个 Skill。阶段 ② 没让老板认账前，先做 1 个客服 Bot 让他「尝到甜头」——这是防老板不用的关键兜底。</div>
+
+      <h2>⑥ 交付看板（阿宝姐看板铁律：原始表→清理→看板）</h2>
+      <p style="font-size:12px">点格子循环状态：待开始 → 进行中 → 已完成。自动保存。</p>
+      <table class="board" id="board">
+        <tr><th>客户</th><th>①知识库</th><th>②调研</th><th>③架构</th><th>④5Skill</th><th>⑤部署</th><th>⑥验收月托</th></tr>
+        <tr><td>萌宠窝（示例）</td><td class="cell s0" data-k="c1-1">待开始</td><td class="cell s0" data-k="c1-2">待开始</td><td class="cell s0" data-k="c1-3">待开始</td><td class="cell s0" data-k="c1-4">待开始</td><td class="cell s0" data-k="c1-5">待开始</td><td class="cell s0" data-k="c1-6">待开始</td></tr>
+      </table>
+      <div class="kpi">
+        <div class="i"><div class="k">毛利率（单客户）</div><div class="v">≈91%</div></div>
+        <div class="i"><div class="k">续约率目标</div><div class="v">&gt;70%</div></div>
+        <div class="i"><div class="k">回款率</div><div class="v">100%</div></div>
+      </div>
+
+      <h2>⑦ 知识库模板（配套 CSV，直接导入）</h2>
+      <pre>类别,场景/问题,标准内容,适用入口,更新频率
+价目,洗护套餐怎么收费,小型犬洗澡39元/中型59元/大型89元,客服Bot,月更
+会员,会员有什么权益,银卡充1000享9折、金卡充3000享85折,客服Bot,季更
+商品,卖哪些主粮,皇家/冠能/伯纳天纯,客服Bot,月更
+常见病,狗狗呕吐怎么办,先禁食4-6小时观察，持续呕吐就医,客服Bot,半年更
+服务,寄养需要什么,需疫苗本+驱虫记录，按天计费,客服Bot,季更
+营销,新客首单优惠,首单洗护立减20元,营销Bot,月更
+复购,会员多久没来提醒,超30天未到店自动提醒老板,数据看板,周更</pre>
+      <p style="font-size:12px">完整 12 行版见同目录 <code>宠物店知识库导入模板.csv</code>，可直接上传 Coze/Dify。</p>
+
+      <div class="note"><b>评判层·进：</b>这套动作你做一遍，就拥有一个可复制的「宠物店上岗包」。第 2、第 50 家只是换知识库内容，SOP 和 5 个 Skill 不变——<b>边际交付成本趋零，这就是你相对养团队公司的降维打击</b>。<br><b>评判层·退：</b>护城河不在你会用 Coze，在于你攒下的「垂直案例库 + 算账能力」。工具谁都能学，行业 know-how 抄不走。<br><b>评判层·进（顶尖玩家）：</b>麦肯锡式终局 = 把上岗包变成「认证合作伙伴」模板，培训客户内部人照交，你退居平台抽成。你现在写的第一版包，就是那个平台的种子。</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const LS="fde_board_v1";
+let st=JSON.parse(localStorage.getItem(LS)||"{}");
+const names=["待开始","进行中","已完成"];
+document.querySelectorAll("#board .cell").forEach(c=>{
+  const k=c.dataset.k; if(st[k]!=null){c.className="cell s"+st[k];c.textContent=names[st[k]];}
+  c.onclick=()=>{let v=(st[k]||0)+1;if(v>2)v=0;st[k]=v;c.className="cell s"+v;c.textContent=names[v];localStorage.setItem(LS,JSON.stringify(st));};
+});
+</script>
+</body>
+</html>

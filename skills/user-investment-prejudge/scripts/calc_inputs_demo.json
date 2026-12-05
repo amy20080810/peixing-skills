@@ -1,0 +1,22 @@
+{
+  "land": {
+    "area": 42200.07,
+    "far": 2.4,
+    "start_price": 6684490000,
+    "halt_price": 9358280000,
+    "deposit": 1336900000,
+    "pit_cost": 460000000,
+    "other_hidden": 17000000
+  },
+  "sale": {"sellable_area": 95000, "avg_price": 140000},
+  "model": {
+    "revenue": 13300000000,
+    "total_cost": 11500000000,
+    "net_profit": null,
+    "equity_ratio": 1.0,
+    "cashflow": [-8000000000, 3000000000, 3500000000, 4000000000, 4500000000],
+    "discount_rate": 0.08,
+    "base_land": 6684490000
+  },
+  "params": {"net_margin_floor": 0.10}
+}

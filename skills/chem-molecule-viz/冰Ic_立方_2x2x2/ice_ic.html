@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冰 Ic · 金刚石型立方 (Fd-3m)</title>
+<style>
+  :root {
+    --oxygen:#F00000; --hydrogen:#FFFFFF; --bond:#9AA7B4;
+    --bg1:#2E3A47; --bg2:#1A222C; --ink:#E8EEF4; --ink2:#9FB3C4;
+    --panel:rgba(16,22,30,.72); --panel2:rgba(30,40,52,.82); --line:rgba(140,170,190,.22); --hover:rgba(46,60,76,.95);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+    background:linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 100%);
+    color:var(--ink); min-height:100vh; display:flex; flex-direction:column;
+  }
+  header {
+    padding:20px 26px 14px; border-bottom:1px solid var(--line);
+    background:var(--panel); backdrop-filter:blur(14px);
+  }
+  h1 { font-size:19px; font-weight:600; letter-spacing:.3px; }
+  .sub { margin-top:5px; font-size:13px; color:var(--ink2); }
+  .chips { margin-top:11px; display:flex; gap:8px; flex-wrap:wrap; }
+  .chip {
+    display:inline-flex; align-items:center; gap:6px; font-size:11.5px;
+    background:var(--panel2); border:1px solid var(--line);
+    border-radius:999px; padding:5px 12px;
+  }
+  .dot { width:12px; height:12px; border-radius:50%; border:1px solid rgba(128,128,128,.35); }
+  #stage { position:relative; flex:1; min-height:min(62vh,560px); }
+  #stage canvas { display:block; width:100%; height:100%; }
+  #tip {
+    position:absolute; left:14px; top:14px; font-size:12px; color:var(--ink);
+    background:var(--panel2); border:1px solid var(--line);
+    border-radius:10px; padding:8px 12px; pointer-events:none;
+    opacity:0; transition:opacity .15s; max-width:280px; line-height:1.65;
+  }
+  #tip b { color:var(--oxygen); }
+  #hint {
+    position:absolute; right:14px; bottom:12px; font-size:11.5px; color:var(--ink2);
+    background:var(--panel2); border-radius:999px; padding:6px 13px;
+    pointer-events:none;
+  }
+  .bar {
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    padding:13px 26px 18px; border-top:1px solid var(--line);
+    background:var(--panel); backdrop-filter:blur(14px);
+  }
+  button {
+    font-family:inherit; font-size:12.5px; color:var(--ink); cursor:pointer;
+    background:var(--panel2); border:1px solid var(--line);
+    border-radius:10px; padding:8px 14px; transition:.16s;
+  }
+  button:hover { background:var(--hover); box-shadow:0 3px 12px rgba(0,0,0,.18); }
+  button.on { background:var(--oxygen); color:#FFFFFF;
+    border-color:transparent; font-weight:600; }
+  .sp { flex:1; }
+  .note { font-size:11.5px; color:var(--ink2); }
+  code { background:var(--panel2); padding:2px 6px; border-radius:5px; font-size:11.5px; }
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<header>
+  <h1>冰 Ic · 金刚石型立方 (Fd-3m)</h1>
+  <div class="sub">晶格常数: a = 6.35800 Å, b = 6.35800 Å, c = 6.35800 Å; α = 90°, β = 90°, γ = 90° @ −130 °C附近</div>
+  <div class="chips">
+    <span class="chip"><span class="dot" style="background:#F00000"></span>氧 O · CPK 红 #F00000</span>
+    <span class="chip"><span class="dot" style="background:#FFFFFF"></span>氢 H · CPK 白 #FFFFFF</span>
+    <span class="chip"><span class="dot" style="background:#9AA7B4"></span>共价键 #9AA7B4</span>
+    <span class="chip">晶体 ice_ic · 2×2×2 晶胞 · 64 分子 · CPK 配色</span>
+    <span class="chip">CPK 标准色，未增强</span>
+  </div>
+</header>
+
+<div id="stage">
+  <div id="tip"></div>
+  <div id="hint">拖拽旋转 · 滚轮缩放 · 悬停查看原子 · 点击聚焦</div>
+</div>
+
+<div class="bar">
+  <button id="vFront">正面</button>
+  <button id="vTop">俯视</button>
+  <button id="vSide">侧视</button>
+  <button id="vIso" class="on">等轴</button>
+  <button id="vBond">沿键轴</button>
+  <button id="vib">分子振动</button>
+  <button id="spin">自动旋转</button>
+  <label class="note" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px">
+    <input type="file" id="aud" accept="audio/*" style="display:none">
+    <button id="audioBtn">音频驱动</button>
+  </label>
+  <button id="shot">导出 PNG</button>
+  <span class="sp"></span>
+  <span class="note">模型 <code>ice_ic.glb</code> · 数据 <code>ice_ic.spec.json</code></span>
+</div>
+
+<script type="module">
+import { ChemViewer } from './chem-viewer.js';
+
+const stage = document.getElementById('stage');
+const tip = document.getElementById('tip');
+const NAME = "ice_ic";
+
+const v = new ChemViewer({
+  container: stage,
+  onHover(d) {
+    if (!d) { tip.style.opacity = 0; return; }
+    const a = d.atom;
+    tip.innerHTML = `<b>${a.name_cn} ${a.label}</b> (${a.el})<br>` +
+      `位置 ${a.world.map(v=>v.toFixed(2)).join(', ')} Å<br>` +
+      `半径 ${a.radius.toFixed(2)} Å`;
+    tip.style.opacity = 1;
+  }
+});
+
+await v.load(NAME + '.spec.json', NAME + '.glb');
+
+// 暴露实例, 便于在浏览器控制台调试(改相机/查场景图)
+window.__cv = v;
+
+// 视角
+const views = { front:'front', top:'top', side:'side', iso:'iso', bond:'bond' };
+for (const [btn, key] of Object.entries(views)) {
+  const el = document.getElementById('v' + btn[0].toUpperCase() + btn.slice(1));
+  if (el) el.onclick = () => {
+    v.setView(key);
+    Object.values(views).forEach(()=>{});
+    document.querySelectorAll('.bar button[id^=v]').forEach(b=>b.classList.remove('on'));
+    el.classList.add('on');
+  };
+}
+
+// 振动
+let vibOn = false;
+document.getElementById('vib').onclick = function() {
+  vibOn = !vibOn; v.setVibration(vibOn, 1.0, 0.035); this.classList.toggle('on', vibOn);
+};
+
+// 自动旋转
+let spinOn = true;
+const ctl = v.controls;
+ctl.autoRotate = true; ctl.autoRotateSpeed = 0.9;
+document.getElementById('spin').onclick = function() {
+  spinOn = !spinOn; ctl.autoRotate = spinOn; this.classList.toggle('on', spinOn);
+};
+
+// 音频驱动
+let audioNode = null;
+document.getElementById('audioBtn').onclick = function() {
+  if (audioNode) { audioNode.pause(); audioNode = null; this.classList.remove('on'); return; }
+  document.getElementById('aud').click();
+};
+document.getElementById('aud').onchange = function(e) {
+  const f = e.target.files[0]; if (!f) return;
+  audioNode = new Audio(URL.createObjectURL(f));
+  audioNode.loop = true; audioNode.play();
+  v.attachAudio(audioNode); v.setVibration(true, 1.0, 0.02);
+  this.classList; document.getElementById('audioBtn').classList.add('on');
+  document.getElementById('vib').classList.add('on');
+};
+
+// 截图
+document.getElementById('shot').onclick = () => {
+  const a = document.createElement('a');
+  a.href = v.snapshot(); a.download = NAME + '.png'; a.click();
+};
+</script>
+</body>
+</html>

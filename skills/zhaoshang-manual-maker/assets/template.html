@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>招商手册 · 万象城级模板（复制后替换内容即可发布）</title>
+<!--
+  ============================================================
+  招商手册模板 · 万象城级（购物中心宣传风）
+  —— 本文件由「招商手册制作 Agent」生成，可直接发布。
+  替换方式：① 浏览器打开后点右下角「✎ 编辑」直接改字；
+            ② 点任意图片换成项目实景照；③ 「💾 保存」本机记忆；
+            ④ 「📄 导出PDF」Ctrl+P 存 PDF；⑤ 「⬇ 下载」独立 HTML。
+  每个模块上方有 <!-- SECTION: xxx --> 注释，便于整段替换。
+  ============================================================
+-->
+<!-- 字体已本地化：使用系统自带中文字体栈（苹方/微软雅黑等），无需联网，国内离线导出 PDF 无障碍。如需更高级字体可在此自加 @font-face -->
+<style>
+:root{
+  --bg:#FFFFFF; --ink:#1A1A1A; --ink-2:#666; --ink-3:#9A9A9A;
+  --line:#E5E5E5; --gold:#C8A063; --gold-d:#A8842F; --wine:#7A2E2E;
+  --maxw:1180px; --gap:clamp(28px,5vw,72px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);color:var(--ink);font-weight:400;line-height:1.9;
+  -webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ===== 布局 ===== */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+.section{padding:var(--gap) 0}
+.spacer{padding:clamp(60px,12vh,140px) 0}
+
+/* ===== 文字层级 ===== */
+.en{font-weight:300;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-3);font-size:13px}
+.h-sec{font-size:clamp(26px,3.4vw,34px);font-weight:700;letter-spacing:-.01em;margin:14px 0 28px;
+  display:flex;align-items:center;gap:14px}
+.h-sec::before{content:"";width:4px;height:26px;background:var(--gold);display:inline-block}
+.lead{font-size:clamp(16px,1.6vw,19px);color:var(--ink-2);line-height:2;max-width:62ch}
+.muted{color:var(--ink-2);font-size:14px}
+.big{font-size:clamp(34px,5vw,56px);font-weight:900;color:var(--gold-d);letter-spacing:-.02em;line-height:1}
+.quote{font-size:clamp(20px,2.4vw,28px);font-weight:700;line-height:1.6;margin:18px 0}
+.quote .q{color:var(--gold)}
+
+/* ===== 封面 ===== */
+.cover{display:grid;grid-template-columns:46% 54%;min-height:100vh;align-items:stretch}
+.cover-l{padding:clamp(40px,7vw,90px) clamp(28px,4vw,60px);display:flex;flex-direction:column;justify-content:center}
+.cover-l .en{margin-bottom:22px}
+.cover-l h1{font-size:clamp(40px,6vw,72px);font-weight:900;letter-spacing:-.02em;line-height:1.08}
+.cover-l .sub{color:var(--ink-2);font-size:clamp(16px,1.8vw,20px);margin-top:20px}
+.cover-l .rule{width:64px;height:3px;background:var(--gold);margin:30px 0}
+.cover-l .tag{font-size:15px;color:var(--ink);max-width:34ch}
+.cover-r{position:relative;overflow:hidden;background:#f2f2f2}
+.cover-r img{width:100%;height:100%;object-fit:cover}
+.cover-r .curve{position:absolute;right:0;bottom:0;width:42%;height:auto;opacity:.9}
+.img-ph{background:linear-gradient(135deg,#eee,#f7f7f7);display:flex;align-items:center;justify-content:center;
+  color:#bbb;font-size:13px;text-align:center;min-height:220px}
+
+/* ===== 宣言页 ===== */
+.manifesto{text-align:center}
+.manifesto .en-big{font-size:clamp(28px,4.4vw,52px);font-weight:300;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink);line-height:1.3}
+.manifesto .cn{font-size:clamp(16px,2vw,22px);font-weight:700;margin-top:24px;color:var(--ink-2)}
+
+/* ===== 左右分栏 ===== */
+.split{display:grid;grid-template-columns:42% 58%;gap:clamp(28px,4vw,56px);align-items:center}
+.split.rev{grid-template-columns:58% 42%}
+.split.rev .col-txt{order:2}
+.split .col-img{overflow:hidden;background:#f2f2f2}
+.split .col-img img{width:100%;height:100%;max-height:560px;object-fit:cover}
+.bullets{list-style:none;margin-top:20px}
+.bullets li{position:relative;padding-left:20px;margin:10px 0;color:var(--ink-2);font-size:15px}
+.bullets li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--gold);border-radius:50%}
+
+/* ===== 数据块 ===== */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px);margin-top:34px}
+.stat .n{font-size:clamp(30px,4vw,46px);font-weight:900;color:var(--gold-d);letter-spacing:-.02em}
+.stat .l{font-size:14px;color:var(--ink-2);margin-top:6px}
+
+/* ===== 品牌拼贴墙 ===== */
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:28px}
+.wall .cell{position:relative;aspect-ratio:3/4;overflow:hidden;background:#f2f2f2}
+.wall .cell img{width:100%;height:100%;object-fit:cover}
+.wall .cell .cap{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;
+  background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-size:12.5px;line-height:1.4}
+.wall .cell .cap b{font-weight:700;font-size:14px;display:block}
+
+/* ===== SWOT ===== */
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-top:28px}
+.swot>div{background:#fff;padding:clamp(22px,3vw,36px)}
+.swot h4{font-size:17px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.swot h4 .k{width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.swot ul{list-style:none}
+.swot li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.swot li:last-child{border-bottom:none}
+
+/* ===== 表格（政策） ===== */
+.tbl{width:100%;border-collapse:collapse;margin-top:24px;font-size:14.5px}
+.tbl th{text-align:left;color:var(--gold-d);font-weight:700;padding:14px 16px;border-bottom:2px solid var(--gold);font-size:13px;letter-spacing:.05em}
+.tbl td{padding:14px 16px;border-bottom:1px solid var(--line);color:var(--ink-2)}
+.tbl tr:hover td{background:#fafafa}
+.tbl .hl{color:var(--ink);font-weight:700}
+
+/* ===== 整屏断点 ===== */
+.full{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.full::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.74));z-index:1}
+.full .inner{position:relative;z-index:2;padding:clamp(30px,6vw,72px);max-width:760px}
+.full .inner .en{color:rgba(255,255,255,.7)}
+.full .inner h3{font-size:clamp(24px,3.4vw,40px);font-weight:900;margin:12px 0;line-height:1.2}
+.full .inner p{font-size:15px;color:rgba(255,255,255,.85)}
+
+/* ===== 流程步骤 ===== */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px);margin-top:30px}
+.step{border-top:2px solid var(--gold);padding-top:16px}
+.step .no{font-size:13px;color:var(--gold-d);font-weight:700;letter-spacing:.1em}
+.step h5{font-size:16px;font-weight:700;margin:8px 0 6px}
+.step p{font-size:13.5px;color:var(--ink-2);line-height:1.7}
+
+/* ===== 封底 / CTA ===== */
+.foot{background:#111;color:#fff;padding:clamp(50px,9vw,110px) 0;text-align:center}
+.foot .en{color:rgba(255,255,255,.55)}
+.foot h2{font-size:clamp(28px,4vw,46px);font-weight:900;margin:18px 0}
+.foot .cta{display:inline-block;margin-top:28px;padding:15px 40px;background:var(--gold);
+  color:#111;font-weight:700;border-radius:2px;font-size:15px}
+.foot .info{margin-top:30px;font-size:14px;color:rgba(255,255,255,.6);line-height:2}
+
+/* ===== 编辑器工具条 ===== */
+#bar{position:fixed;right:18px;bottom:18px;z-index:9999;display:flex;gap:8px;
+  background:rgba(20,20,20,.92);padding:8px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.3);
+  font-family:"Noto Sans SC",sans-serif}
+#bar button{border:none;background:#2a2a2a;color:#fff;padding:9px 13px;border-radius:8px;
+  font-size:13px;cursor:pointer;white-space:nowrap}
+#bar button:hover{background:var(--gold);color:#111}
+#bar button.on{background:var(--gold);color:#111}
+body.edit [data-edit]{outline:1px dashed rgba(200,160,99,.6);outline-offset:2px;cursor:text}
+body.edit img{cursor:pointer}
+#hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9998;
+  background:rgba(200,160,99,.96);color:#111;padding:8px 18px;border-radius:20px;font-size:13px;
+  display:none;font-family:"Noto Sans SC",sans-serif}
+
+/* ===== 打印 ===== */
+@media print{
+  @page{size:A4;margin:0}
+  body{font-size:11pt}
+  .cover{min-height:297mm}
+  .section,.spacer,.full,.swot{page-break-inside:avoid}
+  .manifesto,.full,.cover{page-break-before:always}
+  #bar,#hint{display:none!important}
+  .split .col-img img,.cover-r img,.full img,.wall .cell img{max-height:none}
+}
+@media(max-width:820px){
+  .cover{grid-template-columns:1fr;min-height:auto}
+  .cover-r{min-height:46vh}
+  .split,.split.rev{grid-template-columns:1fr}
+  .split.rev .col-txt{order:0}
+  .stats,.steps{grid-template-columns:1fr 1fr}
+  .wall{grid-template-columns:repeat(2,1fr)}
+  .swot{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 工具条 ============ -->
+<div id="bar">
+  <button id="bEdit">✎ 编辑</button>
+  <button id="bImg">🖼 换图</button>
+  <button id="bSave">💾 保存</button>
+  <button id="bDown">⬇ 下载</button>
+  <button id="bPdf">📄 导出PDF</button>
+  <button id="bReset">↺ 重置</button>
+</div>
+<div id="hint">编辑模式：点击文字直接改 · 点图片换图</div>
+<input type="file" id="fileInput" accept="image/*" style="display:none">
+
+<!-- SECTION: cover -->
+<header class="cover">
+  <div class="cover-l">
+    <div class="en">QINGDAO · BELLE ONE</div>
+    <h1>青岛百丽广场<br>BELLE ONE</h1>
+    <div class="sub">滨海全客群情绪目的地 · 招商手册</div>
+    <div class="rule"></div>
+    <div class="tag">不止是购物中心，更是这座城市的滨海会客厅与第三空间。</div>
+  </div>
+  <div class="cover-r">
+    <img src="images/cover_hero.png" alt="项目鸟瞰" onerror="this.parentNode.innerHTML='<div class=\'img-ph\'>替换为项目鸟瞰/实景图</div>'">
+    <svg class="curve" viewBox="0 0 200 200" fill="none">
+      <path d="M200 200 C120 200 60 140 0 60" stroke="#C8A063" stroke-width="1.5"/>
+    </svg>
+  </div>
+</header>
+
+<!-- SECTION: manifesto -->
+<section class="spacer manifesto">
+  <div class="en-big">WE ARE IN THIS CITY.</div>
+  <div class="cn">我们在此，与这座城市共生长。</div>
+</section>
+
+<!-- SECTION: city -->
+<section class="section wrap">
+  <div class="en">LOCATION · TRADE AREA</div>
+  <div class="h-sec">城市与商圈</div>
+  <div class="split">
+    <div class="col-txt" data-edit>
+      <p class="lead">坐落于青岛核心滨海走廊，是<b>五四广场—奥帆中心</b>唯一衔接节点，占位于"政务、金融、商业、文旅、滨海"五心合一的黄金交汇。</p>
+      <div class="stats">
+        <div class="stat"><div class="n">30万+</div><div class="l">双地铁口日均客流</div></div>
+        <div class="stat"><div class="n">30km</div><div class="l">核心辐射半径</div></div>
+        <div class="stat"><div class="n">25万</div><div class="l">3km内常住人口</div></div>
+      </div>
+      <ul class="bullets">
+        <li>五心合一：政务中心 · 金融中心 · 商业中心 · 文旅中心 · 滨海资源</li>
+        <li>双地铁直达，3km 内常住 25 万 + 商务白领 20 万</li>
+        <li>唯一衔接"城市客厅"与"奥帆码头"的步行消费动线</li>
+      </ul>
+    </div>
+    <div class="col-img">
+      <img src="images/facade.png" alt="项目立面" onerror="this.parentNode.innerHTML='<div class=\'img-ph\'>替换为区位/立面图</div>'">
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: project -->
+<section class="section wrap">
+  <div class="en">THE PROJECT</div>
+  <div class="h-sec">项目本体</div>
+  <div class="split rev">
+    <div class="col-img">
+      <img src="images/interior_dining.jpg" alt="空间" onerror="this.parentNode.innerHTML='<div class=\'img-ph\'>替换为空间效果图</div>'">
+    </div>
+    <div class="col-txt" data-edit>
+      <p class="quote">「 <span class="q">86,355</span> ㎡ 」<br>商业建筑面积</p>
+      <ul class="bullets">
+        <li>B1 47,276 ㎡ ｜ L1 14,587 ㎡ ｜ L2 12,524 ㎡</li>
+        <li>L3 6,324 ㎡ ｜ 料理船 5,642 ㎡</li>
+        <li>1,378 个车位，双地铁直达</li>
+        <li>五大不可复制禀赋 · 五级滨海体验体系</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: positioning / SWOT -->
+<section class="section wrap">
+  <div class="en">POSITIONING · SWOT</div>
+  <div class="h-sec">定位与差异化</div>
+  <p class="muted" data-edit>全客群情绪目的地 · 第三空间。以"滨海体验 + 首店经济 + 买手制"建立与海信广场(顶奢)、万象城(家庭)的错位站位。</p>
+  <div class="swot" data-edit>
+    <div><h4><span class="k">S</span>优势</h4><ul>
+      <li>唯一滨海步行衔接节点，不可复制</li><li>五心合一区位，客流天然聚合</li><li>料理船特色空间，差异化记忆点</li></ul></div>
+    <div><h4><span class="k">W</span>劣势</h4><ul>
+      <li>存量改造，硬件受原始结构约束</li><li>周边顶奢/家庭型竞品已先入为主</li><li>品牌认知需从"旧百丽"重新建立</li></ul></div>
+    <div><h4><span class="k">O</span>机会</h4><ul>
+      <li>下午茶空白 1.2–3.3 亿元/年待补</li><li>夜经济 14–23 亿，仅取 10–15% 份额</li><li>首店经济政策红利窗口期</li></ul></div>
+    <div><h4><span class="k">T</span>威胁</h4><ul>
+      <li>竞品持续调改，招商窗口收紧</li><li>消费分级，中间客群被两端挤压</li><li>新入市项目分流首店资源</li></ul></div>
+  </div>
+</section>
+
+<!-- SECTION: format -->
+<section class="section wrap">
+  <div class="en">FORMAT PLANNING</div>
+  <div class="h-sec">业态规划</div>
+  <p class="lead" data-edit>一轴 · 两带 · 三区，串联四大广场。楼层租金梯度：料理船 &gt; L1 &gt; B1 &gt; L2 &gt; L3，以"滨海体验 + 首店矩阵"组织动线。</p>
+  <div class="stats">
+    <div class="stat"><div class="n">120+</div><div class="l">意向首店（占规划 52%）</div></div>
+    <div class="stat"><div class="n">5</div><div class="l">不可复制禀赋</div></div>
+    <div class="stat"><div class="n">4</div><div class="l">主题广场</div></div>
+  </div>
+</section>
+
+<!-- SECTION: brand wall -->
+<section class="section wrap">
+  <div class="en">BRAND MATRIX</div>
+  <div class="h-sec">品牌矩阵</div>
+  <div class="wall" data-edit>
+    <div class="cell"><img src="images/interior_luxury.png" onerror="this.style.display='none'" alt=""><div class="cap"><b>臻品美妆</b>国际美妆集合 · S级</div></div>
+    <div class="cell"><img src="images/interior_lifestyle.jpg" onerror="this.style.display='none'" alt=""><div class="cap"><b>星厨料理</b>滨海正餐旗舰 · S级</div></div>
+    <div class="cell"><div class="img-ph">品牌照</div><div class="cap"><b>ZARA 科技零售</b>旗舰 · A级</div></div>
+    <div class="cell"><div class="img-ph">品牌照</div><div class="cap"><b>MUJI 在地文化</b>世界旗舰 · A级</div></div>
+    <div class="cell"><div class="img-ph">品牌照</div><div class="cap"><b>BELLE SELECT</b>买手制集萃 · 自营</div></div>
+    <div class="cell"><div class="img-ph">品牌照</div><div class="cap"><b>夜经济主理人</b>餐酒馆 · B级</div></div>
+    <div class="cell"><div class="img-ph">品牌照</div><div class="cap"><b>亲子体验</b>家庭业态 · A级</div></div>
+    <div class="cell"><div class="img-ph">品牌照</div><div class="cap"><b>运动户外</b>生活方式 · B级</div></div>
+  </div>
+  <p class="muted" style="margin-top:14px">* 以上为首批承接品牌方向，具体以签约/意向洽谈结果为准。</p>
+</section>
+
+<!-- SECTION: experience (full bleed) -->
+<section class="full">
+  <img src="images/interior_lifestyle.jpg" onerror="this.style.display='none'" alt="">
+  <div class="inner">
+    <div class="en">SPACE & EXPERIENCE</div>
+    <h3>把滨海，变成可消费的场景</h3>
+    <p>从白天到深夜，从舌尖到甲板——五级滨海体验体系，让每一次到访都成为值得分享的记忆。</p>
+  </div>
+</section>
+
+<!-- SECTION: policy -->
+<section class="section wrap">
+  <div class="en">LEASING POLICY</div>
+  <div class="h-sec">招商政策</div>
+  <table class="tbl" data-edit>
+    <thead><tr><th>品牌级别</th><th>免租期</th><th>装修补贴</th><th>核心权益</th></tr></thead>
+    <tbody>
+      <tr><td class="hl">S 级（首店/旗舰）</td><td>12 个月</td><td>2,000 元/㎡</td><td>首店保护期 ≥ 24 个月 · 黄金铺位优先</td></tr>
+      <tr><td class="hl">A 级（区域首店）</td><td>6 个月</td><td>1,000 元/㎡</td><td>联合营销资源 · 流量扶持</td></tr>
+      <tr><td class="hl">B 级（特色主理人）</td><td>3 个月</td><td>500 元/㎡</td><td>孵化期宽松考核 · 共创共建</td></tr>
+    </tbody>
+  </table>
+  <p class="muted" style="margin-top:14px">* 五力模型 80 分门槛入选，CCO 一票否决；一店一策共创，百丽归巢计划定向召回。</p>
+</section>
+
+<!-- SECTION: finance -->
+<section class="section wrap">
+  <div class="en">FINANCIAL HIGHLIGHTS</div>
+  <div class="h-sec">财务亮点</div>
+  <div class="stats">
+    <div class="stat"><div class="n">8,500万+</div><div class="l">成熟期年租金（目标）</div></div>
+    <div class="stat"><div class="n">1.7亿</div><div class="l">年总收入（目标）</div></div>
+    <div class="stat"><div class="n">50%</div><div class="l">非租金收入占比</div></div>
+  </div>
+  <p class="lead" data-edit style="margin-top:24px">L1 贡献全场约 38% 租金；多经收入（广告、场地、活动）与买手制自营构成第二增长曲线。</p>
+</section>
+
+<!-- SECTION: process -->
+<section class="section wrap">
+  <div class="en">HOW WE WORK</div>
+  <div class="h-sec">合作流程</div>
+  <div class="steps" data-edit>
+    <div class="step"><div class="no">01</div><h5>需求诊断</h5><p>定位报告解读，明确业态与品牌方向</p></div>
+    <div class="step"><div class="no">02</div><h5>方案共创</h5><p>一店一策，铺位落位与政策匹配</p></div>
+    <div class="step"><div class="no">03</div><h5>签约入驻</h5><p>免租/补贴落地，装修与开业动线支持</p></div>
+    <div class="step"><div class="no">04</div><h5>运营赋能</h5><p>联名营销、会员互通、数据共营</p></div>
+  </div>
+</section>
+
+<!-- SECTION: footer / CTA -->
+<footer class="foot">
+  <div class="en">LET'S BUILD TOGETHER</div>
+  <h2>预约实地考察</h2>
+  <a class="cta" href="#">立即预约 →</a>
+  <div class="info">
+    招商热线：__________ ｜ 联系人：__________<br>
+    邮箱：__________ ｜ 项目地址：青岛 · 奥帆中心片区
+  </div>
+</footer>
+
+<script>
+(function(){
+  var body=document.body, bar=document.getElementById('bar'),
+      hint=document.getElementById('hint'), fileInput=document.getElementById('fileInput'),
+      editing=false, pendingImg=null, KEY='manual_edit_v1';
+  // 保存/恢复
+  function save(){var d={html:body.innerHTML};try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+  function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.html){body.innerHTML=s.html;bind();}}catch(e){}}
+  function reset(){localStorage.removeItem(KEY);location.reload();}
+  function download(){
+    var c=body.cloneNode(true);c.classList.remove('edit');
+    var html='<!DOCTYPE html>'+document.documentElement.outerHTML.replace(document.body.outerHTML,c.outerHTML);
+    var blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='招商手册-我的版本.html';a.click();
+  }
+  function toggle(){
+    editing=!editing;body.classList.toggle('edit',editing);
+    document.getElementById('bEdit').classList.toggle('on',editing);
+    hint.style.display=editing?'block':'none';
+    if(editing){document.querySelectorAll('[data-edit]').forEach(function(el){el.setAttribute('contenteditable','true');});}
+    else{document.querySelectorAll('[contenteditable]').forEach(function(el){el.removeAttribute('contenteditable');});save();}
+  }
+  function bind(){
+    document.getElementById('bEdit').onclick=toggle;
+    document.getElementById('bSave').onclick=function(){save();alert('已保存修改（本机记忆）');};
+    document.getElementById('bDown').onclick=download;
+    document.getElementById('bPdf').onclick=function(){window.print();};
+    document.getElementById('bReset').onclick=function(){if(confirm('确定清空所有修改？'))reset();};
+    document.getElementById('bImg').onclick=function(){
+      if(!editing){toggle();}
+      var imgs=document.querySelectorAll('img');
+      imgs.forEach(function(im){im.onclick=function(e){e.stopPropagation();pendingImg=im;fileInput.click();};});
+      alert('已开启换图：点击任意图片选择本地照片替换');
+    };
+    fileInput.onchange=function(){
+      var f=fileInput.files[0];if(!f||!pendingImg)return;
+      var r=new FileReader();r.onload=function(e){pendingImg.src=e.target.result;pendingImg.onerror=null;save();};
+      r.readAsDataURL(f);
+    };
+  }
+  bind();load();
+})();
+</script>
+</body>
+</html>

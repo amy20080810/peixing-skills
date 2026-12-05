@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>培星培训计划表 · 看板</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1c2536;--sub:#67718a;--line:#e3e8f0;--brand:#0a66c2;--done:#0f8a5f;--undone:#b7791f;--blocked:#c0392b;--risk:#7c4dcc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"Microsoft YaHei",sans-serif;padding:24px}
+.wrap{max-width:1180px;margin:0 auto}h1{font-size:22px;margin:0 0 4px}.meta{color:var(--sub);font-size:12px;margin-bottom:18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+button{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:8px;padding:7px 14px;cursor:pointer;font-size:13px}
+button.ghost{background:#fff;color:var(--brand)}button:hover{opacity:.88}
+.stat{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:120px}
+.stat b{display:block;font-size:20px}.stat span{color:var(--sub);font-size:12px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.day h2{font-size:16px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.slot{margin-bottom:12px}.slot h3{font-size:13px;color:var(--sub);margin:0 0 6px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f0f4f9;color:var(--sub);font-weight:600}td.s{white-space:nowrap}
+select{border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:#fff;color:var(--ink);font-size:12px}
+.tag{display:inline-block;padding:1px 8px;border-radius:20px;font-size:12px}
+.t-done{background:#e6f6ef;color:var(--done)}.t-undone{background:#fff4e0;color:var(--undone)}
+.t-blocked{background:#fdeaea;color:var(--blocked)}.t-risk{background:#f1eafa;color:var(--risk)}
+.note{color:var(--sub);font-size:12px;margin-top:12px;border-left:3px solid var(--brand);padding-left:10px}
+.pending{color:var(--undone);font-size:12px}
+</style></head><body><div class="wrap">
+<h1>培星培训计划表 · 看板</h1>
+<div class="meta" id="meta"></div>
+<div class="bar">
+  <button onclick="exportChanges()">导出变更清单 (.json)</button>
+  <button class="ghost" onclick="resetMarks()">清除本地标记</button>
+  <span class="pending" id="pending"></span>
+</div>
+<div class="stat" id="stat"></div>
+<div id="days"></div>
+<div class="note">本页是 plan.json 的只读投影。下拉框改动只保存在本机浏览器，<b>不会</b>改写计划表。点「导出变更清单」下载文件后，执行<br><code>python training_plan.py apply --root &lt;数据目录&gt; --file &lt;变更清单.json&gt;</code><br>才会整批回写。任一条状态非法则整批拒绝，保证状态一致。
+<br><br>时段取值只有「早 / 中 / 晚」三个标签。当前材料没有【各时段的具体时间边界】，本表不设时间区间。</div>
+</div>
+<script id="plan-data" type="application/json">{"schema_version": "1.0", "title": "培星培训计划表", "created_at": "2026-11-13 13:19", "updated_at": "2026-11-13 13:19", "slots": ["早", "中", "晚"], "task_status": ["已完成", "未完成", "待解决"], "risk_status": ["未处理", "处理中", "已解决", "已关闭"], "tasks": [], "risks": []}</script>
+<script>
+const plan=JSON.parse(document.getElementById('plan-data').textContent);
+const KEY='peixing-training-plan-changes';
+const TASK_STATUS=plan.task_status||['已完成','未完成','待解决'];
+const RISK_STATUS=plan.risk_status||['未处理','处理中','已解决','已关闭'];
+const SLOTS=plan.slots||['早','中','晚'];
+let changes={};try{changes=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){changes={}}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function sel(id,cur,list){return '<select data-id="'+esc(id)+'" onchange="mark(this)">'+list.map(v=>'<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select>'}
+function mark(el){changes[el.dataset.id]=el.value;localStorage.setItem(KEY,JSON.stringify(changes));render()}
+function tbl(items,cols,fields,statusList){if(!items.length)return '<table><tr><td>当前材料没有【该范围记录】</td></tr></table>';
+  return '<table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+items.map(x=>
+  '<tr><td class="s">'+sel(x.id,x.status,statusList)+'</td><td>'+esc(x.id)+'</td>'+fields.map(k=>'<td>'+esc(x[k]||'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function render(){
+  document.getElementById('meta').textContent='生成时间：'+esc(plan.updated_at||'')+' ｜ 数据源：plan.json ｜ 任务 '+plan.tasks.length+' 项 ｜ 风险 '+plan.risks.length+' 项';
+  const c={};TASK_STATUS.forEach(s=>c[s]=0);plan.tasks.forEach(t=>c[t.status]=(c[t.status]||0)+1);
+  const openR=plan.risks.filter(r=>r.status==='未处理'||r.status==='处理中').length;
+  document.getElementById('stat').innerHTML=TASK_STATUS.map(s=>'<div><b>'+(c[s]||0)+'</b><span>'+esc(s)+'任务</span></div>').join('')+'<div><b>'+esc(plan.tasks.length?(c['已完成']||0)+'/'+plan.tasks.length:'无记录')+'</b><span>已完成占比</span></div><div><b>'+openR+'</b><span>未解决风险</span></div>';
+  const dates=[...new Set([...plan.tasks.map(t=>t.date),...plan.risks.map(r=>r.date)])].sort();
+  document.getElementById('days').innerHTML=dates.length?dates.map(d=>{
+    let h='<div class="day"><h2>'+esc(d)+'</h2>';
+    SLOTS.forEach(s=>{h+='<div class="slot"><h3>'+esc(s)+'</h3>'+tbl(plan.tasks.filter(t=>t.date===d&&t.slot===s),['状态','ID','任务内容','交付物','完成判据','备注'],['title','deliverable','criterion','note'],TASK_STATUS)+'</div>'});
+    h+='<div class="slot"><h3>风险项（独立于时段维护）</h3>'+tbl(plan.risks.filter(r=>r.date===d),['处理状态','ID','风险项','影响','处理动作','责任人','截止','关联任务','备注'],['title','impact','action','owner','due','linked_task_id','note'],RISK_STATUS)+'</div></div>';return h}).join(''):'<div class="day">当前材料没有【培训安排与风险项】，所以给不了。</div>';
+  const n=Object.keys(changes).length;
+  document.getElementById('pending').textContent=n?('本地待提交变更：'+n+' 项'):'本地无待提交变更';
+}
+function exportChanges(){
+  const arr=Object.keys(changes).map(id=>({id:id,status:changes[id]}));
+  const blob=new Blob([JSON.stringify(arr,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='changes_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);
+}
+function resetMarks(){changes={};localStorage.removeItem(KEY);render()}
+render();
+</script></body></html>
