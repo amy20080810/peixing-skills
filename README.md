@@ -10,6 +10,7 @@
 |---|---|---|
 | 招商手册制作 Agent | [`skills/zhaoshang-manual-maker`](skills/zhaoshang-manual-maker) | 输入项目资料 → 生成万象城级购物中心招商手册（HTML，可在浏览器内改字换图，一键导出 PDF） |
 | 项目投资研判报告 | [`skills/user-investment-prejudge`](skills/user-investment-prejudge) | 依据出让/挂牌文件与测算表，按立项模板输出《项目投资研判报告》网页 PPT，并给出「积极推进/谨慎跟进/建议放弃」结论 |
+| 地产投资研判专家 | [`skills/user-property-investment-analysis`](skills/user-property-investment-analysis) | 投拓与决策层视角，漏斗式市场研判 + 脚本财务测算，输出《土地价值研究及投资可行性报告》 |
 | FDE 上岗学习系统 | [`skills/fde-onboarding-system`](skills/fde-onboarding-system) | 28 张知识卡 + 随机考试 + 7 天计划 + 多平台六步沙盘 + 面试弹药，训练「把 AI 变成客户店里真干活的员工」 |
 | 3D 分子与晶体结构 | [`skills/chem-molecule-viz`](skills/chem-molecule-viz) | 参数化生成「GLB 模型 + spec + 交互式 HTML 查看器」，含分子、晶体、氢键网络、球棍模型预设 |
 | 化学反应 3D 视频 | [`skills/chem-3d-video`](skills/chem-3d-video) | 用 Remotion + CPU 光栅化器生成化学反应分子动画视频（球棍模型、CPK 配色、真实键长键角） |
@@ -38,6 +39,7 @@ peixing-skills/
 ├── skills/
 │   ├── zhaoshang-manual-maker/          # SKILL.md + assets + inputs + references + examples
 │   ├── user-investment-prejudge/        # SKILL.md + scripts + templates
+│   ├── user-property-investment-analysis/ # SKILL.md（地产投资研判四阶段流程）
 │   ├── fde-onboarding-system/           # SKILL.md + 知识卡
 │   ├── chem-molecule-viz/               # SKILL.md + *.py 生成器 + 示例（冰 Ih/Ic 晶格、水/过氧化氢/甲烷）
 │   ├── chem-3d-video/                   # SKILL.md + reference/（Remotion 工程）+ scripts
